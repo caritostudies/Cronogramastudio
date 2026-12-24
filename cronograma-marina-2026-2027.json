@@ -1,0 +1,1257 @@
+{
+  "meta": {
+    "id": "M1",
+    "carrera": "Licenciatura en Nutrición",
+    "facultad": "Facultad de Medicina · UBA",
+    "anio": "2026",
+    "materia": "Anatomía + Planificación y Administración General y Sanitaria",
+    "institucionCorta": "UBA · FMED",
+    "cargaHoraria": "5 h/día (lunes a viernes)",
+    "modalidad": "Sin especificar en MIS DATOS",
+    "diasEstudio": "Lunes a viernes (5 h/día)",
+    "diasDescanso": "Sábado y domingo",
+    "estrategia": "Se prioriza Anatomía hasta el examen del 19 de enero por su alta carga morfológica y topográfica. Luego del examen de Anatomía se realiza el cierre intensivo de Planificación y Administración General y Sanitaria del 20 al 22 de enero.",
+    "estilo": "floral"
+  },
+  "examenes": [
+    {
+      "clave": "anat-examen",
+      "nombre": "Anatomía · Examen",
+      "fecha": "2027-01-19",
+      "detalle": "Modalidad y criterios sin especificar · Sin recuperatorio"
+    },
+    {
+      "clave": "plan-examen",
+      "nombre": "Planificación y Administración General y Sanitaria · Examen",
+      "fecha": "2027-01-23",
+      "detalle": "Modalidad y criterios sin especificar · Sin recuperatorio"
+    }
+  ],
+  "temas": [
+    [
+      "ANAT-U01",
+      "Anatomía · Técnicas de estudio",
+      "Técnicas de estudio",
+      [
+        "Métodos de estudio utilizados en anatomía y su utilidad",
+        "Fuente de energía y medio de contraste en radiografía simple, con contraste simple, con doble contraste y tomografía lineal, tomografía computada, resonancia magnética nuclear y ecografía",
+        "Escalas de densidades en cada método y reconocimiento de estructuras anatómicas"
+      ],
+      "Mencionar métodos de estudio, fuentes de energía, medios de contraste y escalas de densidades en estudios por imágenes.",
+      "Objetivos Anatomía 2025 + Rx, TC, RMN y ecografía",
+      "2026-12-24",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U02",
+      "Anatomía · Organización anatómica básica",
+      "Organización anatómica básica (OAB)",
+      [
+        "Definición y división de la anatomía",
+        "Terminología internacional vigente",
+        "Posición anatómica y su importancia",
+        "Planimetría, planos y ejes del espacio",
+        "Términos de relación y comparación",
+        "Sistemas del organismo, localización y función principal"
+      ],
+      "Definir y dividir la anatomía, utilizar terminología internacional, planimetría y enumerar sistemas del organismo.",
+      "Objetivos Anatomía 2025",
+      "2026-12-24",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U03",
+      "Anatomía · Generalidades óseo, articular y muscular",
+      "Generalidades de los sistemas óseo, articular y muscular",
+      [
+        "Definición de hueso, articulación, músculo y esqueleto",
+        "Clasificación y componentes de los sistemas óseo, articular y muscular",
+        "Accidentes de cada tipo de hueso y descripción planimétrica",
+        "Tipos y géneros articulares con ejemplos",
+        "Tendón, ligamento, fascia y aponeurosis"
+      ],
+      "Definir, enumerar, clasificar y describir los componentes de los sistemas óseo, articular y muscular.",
+      "Objetivos Anatomía 2025",
+      "2026-12-28",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U04",
+      "Anatomía · Miembro superior",
+      "Miembro superior",
+      [
+        "Osteología de cintura pectoral, brazo, antebrazo y mano",
+        "Artrología",
+        "Miología",
+        "Angiología y sistema venoso superficial",
+        "Neurología y plexo braquial",
+        "Topografía: surcos deltopectoral, bicipital medial, bicipital lateral, del nervio cubital, canal del pulso, canal del cúbito y túnel carpiano"
+      ],
+      "Describir huesos, articulaciones, grupos musculares, irrigación, inervación y topografía del miembro superior.",
+      "Objetivos Anatomía 2025 + preparados y láminas",
+      "2026-12-28",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U05",
+      "Anatomía · Miembro inferior",
+      "Miembro inferior",
+      [
+        "Osteología de cadera, muslo, pierna y pie",
+        "Artrología",
+        "Miología",
+        "Angiología y sistema venoso superficial",
+        "Neurología",
+        "Topografía: región glútea, ligamento inguinal, anillo femoral, triángulo femoral, fosa poplítea y canales maleolares"
+      ],
+      "Describir huesos, articulaciones, grupos musculares, irrigación, inervación y topografía del miembro inferior.",
+      "Objetivos Anatomía 2025 + preparados y láminas",
+      "2026-12-29",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U06",
+      "Anatomía · Columna vertebral",
+      "Columna vertebral",
+      [
+        "Definición y descripción general",
+        "Vértebra tipo y diferencias regionales",
+        "Sacro y cóccix",
+        "Tipos y géneros articulares y movimientos",
+        "Curvaturas de la columna"
+      ],
+      "Describir la columna vertebral, diferenciar vértebras por región, enumerar articulaciones y reconocer curvaturas.",
+      "Objetivos Anatomía 2025 + preparados y láminas",
+      "2026-12-29",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U07",
+      "Anatomía · Cráneo",
+      "Cráneo",
+      [
+        "Neurocráneo y víscerocráneo y sus límites",
+        "Regiones comunes",
+        "Endocalota, exocalota, endobase y exobase craneal",
+        "Accidentes de calota y base",
+        "Elementos que atraviesan forámenes y conductos",
+        "Maxilar y mandíbula"
+      ],
+      "Reconocer huesos, regiones, accidentes de calota y base, elementos que atraviesan forámenes y orientar maxilar y mandíbula.",
+      "Objetivos Anatomía 2025",
+      "2026-12-30",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U08",
+      "Anatomía · Generalidades SNC, meninges y LCR",
+      "Generalidades del Sistema Nervioso Central (SNC), meninges y líquido cerebroespinal",
+      [
+        "Clasificación del sistema nervioso",
+        "Meninges y espacios meníngeos",
+        "Formaciones de la duramadre y senos venosos",
+        "Origen, circulación y reabsorción del LCR",
+        "Cisternas",
+        "Compartimientos supra e infratentorial",
+        "Sustancia blanca, gris y estructura de un nervio"
+      ],
+      "Definir y clasificar al SNC, describir meninges, espacios meníngeos, senos venosos, LCR y compartimientos.",
+      "Objetivos Anatomía 2025",
+      "2027-01-04",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U09",
+      "Anatomía · Compartimiento infratentorial",
+      "Compartimiento infratentorial del SNC",
+      [
+        "Configuración externa de médula espinal, mesencéfalo, puente, médula oblongada y cerebelo",
+        "Configuración interna de médula espinal, mesencéfalo, puente, médula oblongada y cerebelo",
+        "Nervios craneales (orígenes aparentes y función principal)",
+        "Pares craneales I, V, VII, IX, X y XII en detalle",
+        "Cavidades ventriculares"
+      ],
+      "Describir configuración externa e interna infratentorial, nervios craneales y cavidades ventriculares.",
+      "Objetivos Anatomía 2025",
+      "2027-01-04",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U10",
+      "Anatomía · Compartimiento supratentorial",
+      "Compartimiento supratentorial del SNC",
+      [
+        "Cerebro, cisuras y lóbulos",
+        "Diencéfalo y núcleos de la base",
+        "Cuerpo calloso, fórnix, quiasma óptico, epífisis, tuber cinereum y cuerpos mamilares",
+        "Cortes de cerebro y ventrículos laterales/tercer ventrículo",
+        "Polígono de Willis y territorios de irrigación",
+        "Hipotálamo, hipófisis y epífisis"
+      ],
+      "Reconocer estructuras cerebrales, ventrículos, círculo arterial cerebral y eje hipotálamo-hipofisario.",
+      "Objetivos Anatomía 2025",
+      "2027-01-05",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U11",
+      "Anatomía · SNA y SNE",
+      "Sistema nervioso autónomo y sistema nervioso entérico",
+      [
+        "Definición y clasificación del SNA",
+        "Funciones, ganglios, vías aferentes y eferentes del SNA",
+        "Características, funciones, ganglios, vías aferentes y eferentes del SNE"
+      ],
+      "Definir y clasificar el SNA y describir características y vías del SNA y SNE.",
+      "Objetivos Anatomía 2025",
+      "2027-01-05",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U12",
+      "Anatomía · Vías de conducción",
+      "Vías de conducción",
+      [
+        "Clasificación de vías",
+        "Tacto epicrítico, protopático, termoalgésica y sensibilidad profunda consciente",
+        "Vía piramidal",
+        "Vías óptica, coclear y vestibular",
+        "Vías gustativa y olfativa"
+      ],
+      "Clasificar vías de conducción y describir receptores, trayectos, decusaciones y áreas corticales.",
+      "Objetivos Anatomía 2025",
+      "2027-01-06",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U13",
+      "Anatomía · Corazón y mediastino",
+      "Corazón y mediastino",
+      [
+        "Sistema cardiovascular",
+        "Ubicación, relaciones e irrigación coronaria",
+        "Cavidades, válvulas y sistema de conducción",
+        "Grandes vasos y circuitos mayor y menor",
+        "Grandes colectores de la linfa",
+        "Límites, divisiones y contenido del mediastino"
+      ],
+      "Describir anatomía cardíaca, irrigación coronaria, circuitos circulatorios, linfa y mediastino.",
+      "Objetivos Anatomía 2025",
+      "2027-01-06",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U14",
+      "Anatomía · Sistema respiratorio",
+      "Sistema respiratorio",
+      [
+        "Fosas nasales, faringe y laringe",
+        "Pliegues vocales e inervación de la laringe",
+        "Tráquea y bronquios principales derecho e izquierdo",
+        "Pulmones y pleura",
+        "Músculos inspiradores y espiradores"
+      ],
+      "Enumerar componentes, describir vías aéreas, pulmones, pleura y músculos de la respiración.",
+      "Objetivos Anatomía 2025",
+      "2027-01-07",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U15",
+      "Anatomía · Paredes del tórax",
+      "Paredes del tórax",
+      [
+        "Huesos del tórax óseo",
+        "Diafragma, orificios y hiatos con su contenido",
+        "Cavidad torácica y órganos alojados"
+      ],
+      "Describir tórax óseo, diafragma, hiatos y contenido de la cavidad torácica.",
+      "Objetivos Anatomía 2025",
+      "2027-01-07",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U16",
+      "Anatomía · Paredes del abdomen",
+      "Paredes del abdomen",
+      [
+        "Regiones y límites de la pared abdominal anterior",
+        "Músculos anterolaterales y posteriores",
+        "Irrigación e inervación",
+        "Canal inguinal y contenido en hombre y mujer"
+      ],
+      "Describir regiones, músculos, irrigación, inervación y conducto inguinal.",
+      "Objetivos Anatomía 2025",
+      "2027-01-07",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U17",
+      "Anatomía · Anatomía de superficie y antropometría",
+      "Anatomía de superficie y bases anatómicas de la antropometría",
+      [
+        "Elementos anatómicos utilizados en evaluación nutricional",
+        "Técnica de ubicación",
+        "Perímetro, longitud, talla, pliegues y diámetros",
+        "Metodología para la toma de la talla"
+      ],
+      "Identificar puntos anatómicos antropométricos y describir técnicas de medición nutricional.",
+      "Objetivos Anatomía 2025",
+      "2027-01-08",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U18",
+      "Anatomía · Imágenes, composición corporal y órgano adiposo",
+      "Imágenes, composición corporal y órgano adiposo",
+      [
+        "Estudios para medir grasa corporal",
+        "Componentes del órgano adiposo",
+        "Distribución anatómica y diferencias regionales"
+      ],
+      "Mencionar estudios de grasa corporal y describir distribución del órgano adiposo.",
+      "Objetivos Anatomía 2025",
+      "2027-01-08",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U19",
+      "Anatomía · Generalidades digestivo",
+      "Generalidades del sistema digestivo",
+      [
+        "Constitución general, ubicación y componentes",
+        "Embriología breve",
+        "Tubo digestivo y glándulas anexas",
+        "Funciones"
+      ],
+      "Definir sistema digestivo, tubo digestivo, glándulas anexas y sus funciones.",
+      "Objetivos Anatomía 2025",
+      "2027-01-08",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U20",
+      "Anatomía · Cavidad bucal, glándulas salivales y masticación",
+      "Cavidad bucal, glándulas salivales y masticación",
+      [
+        "Límites y paredes de la cavidad bucal",
+        "Arcadas y fórmula dentaria decidual y permanente",
+        "Lengua e inervación",
+        "Glándulas salivales mayores y conductos",
+        "ATM y músculos masticadores"
+      ],
+      "Describir cavidad bucal, dientes, lengua, glándulas salivales, ATM y músculos masticadores.",
+      "Objetivos Anatomía 2025",
+      "2027-01-11",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U21",
+      "Anatomía · Cuello y glándulas salivales",
+      "Cuello y glándulas salivales",
+      [
+        "Límites y divisiones del cuello",
+        "Paquete vasculonervioso del cuello",
+        "Arterias carótidas, ramas de la externa y venas yugulares",
+        "Espacio visceral del cuello",
+        "Tiroides y paratiroides"
+      ],
+      "Describir límites, vasos, espacio visceral del cuello, tiroides y paratiroides.",
+      "Objetivos Anatomía 2025",
+      "2027-01-11",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U22",
+      "Anatomía · Faringe y esófago",
+      "Faringe y esófago",
+      [
+        "Faringe, velo del paladar y endofaringe",
+        "Amígdala faríngea",
+        "Esófago: límites, estructura y relaciones"
+      ],
+      "Describir faringe, velo del paladar, esófago, irrigación, inervación y relaciones.",
+      "Objetivos Anatomía 2025",
+      "2027-01-11",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U23",
+      "Anatomía · Peritoneo",
+      "Peritoneo",
+      [
+        "Cavidad abdominal y peritoneal",
+        "Peritoneo, meso, omento y ligamento",
+        "Órganos intraperitoneales y extraperitoneales",
+        "Compartimentalización del abdomen"
+      ],
+      "Diferenciar formaciones peritoneales y clasificar los órganos respecto del peritoneo.",
+      "Objetivos Anatomía 2025",
+      "2027-01-11",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U24",
+      "Anatomía · Bazo",
+      "Bazo",
+      [
+        "Características anatómicas",
+        "Relaciones",
+        "Funciones"
+      ],
+      "Describir características, relaciones y funciones del bazo.",
+      "Objetivos Anatomía 2025",
+      "2027-01-12",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U25",
+      "Anatomía · Estómago",
+      "Estómago",
+      [
+        "Porciones anatómicas",
+        "Relaciones e inervación",
+        "Irrigación del abdomen supramesocolónico"
+      ],
+      "Describir porciones, relaciones, inervación del estómago e irrigación supramesocolónica.",
+      "Objetivos Anatomía 2025",
+      "2027-01-12",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U26",
+      "Anatomía · Hígado",
+      "Hígado",
+      [
+        "Estructura anatómica y relaciones",
+        "Inervación",
+        "Vena porta: origen, trayecto, afluentes y relaciones",
+        "Pedículo hepático"
+      ],
+      "Describir hígado, vesícula biliar, vena porta y pedículo hepático.",
+      "Objetivos Anatomía 2025",
+      "2027-01-12",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U27",
+      "Anatomía · Vía biliar y páncreas",
+      "Vía biliar y páncreas",
+      [
+        "Origen, componentes y desembocadura de la vía biliar",
+        "Vesícula biliar",
+        "Páncreas: divisiones, conductos, relaciones y funciones exocrinas/endocrinas"
+      ],
+      "Describir vía biliar, vesícula biliar y páncreas con sus conductos y funciones.",
+      "Objetivos Anatomía 2025",
+      "2027-01-12",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U28",
+      "Anatomía · Intestino delgado",
+      "Intestino delgado",
+      [
+        "Órganos constituyentes, embriología y funciones",
+        "Duodeno, yeyuno e íleon",
+        "Características diferenciales, irrigación e inervación"
+      ],
+      "Describir duodeno, yeyuno e íleon, sus límites, irrigación, inervación y funciones.",
+      "Objetivos Anatomía 2025",
+      "2027-01-13",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U29",
+      "Anatomía · Intestino grueso",
+      "Intestino grueso",
+      [
+        "Órganos constituyentes, embriología y funciones",
+        "Colon, recto y aparato esfinteriano anal",
+        "División del abdomen inframesocolónico",
+        "Mesenterio y mesocolon",
+        "Irrigación e inervación"
+      ],
+      "Describir colon, recto, mesos, irrigación, inervación y aparato esfinteriano anal.",
+      "Objetivos Anatomía 2025",
+      "2027-01-13",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U30",
+      "Anatomía · Riñón",
+      "Riñón",
+      [
+        "Anatomía, hilio y pedículo renal",
+        "Relaciones",
+        "Vascularización, inervación y funciones"
+      ],
+      "Describir anatomía, hilio, pedículo, relaciones, vascularización e inervación del riñón.",
+      "Objetivos Anatomía 2025",
+      "2027-01-13",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U31",
+      "Anatomía · Vías urinarias y retroperitoneo",
+      "Vías urinarias y retroperitoneo",
+      [
+        "Uréter, vejiga y uretra",
+        "Retroperitoneo y espacio extraperitoneal",
+        "Retroperitoneo medio y plexo celíaco",
+        "Glándula suprarrenal"
+      ],
+      "Describir vías urinarias, retroperitoneo, plexo celíaco y glándula suprarrenal.",
+      "Objetivos Anatomía 2025",
+      "2027-01-13",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U32",
+      "Anatomía · Genitales femeninos y pelvis",
+      "Genitales femeninos y pelvis",
+      [
+        "Órganos internos y externos",
+        "Vulva, vagina, trompas, ovarios y útero",
+        "Pelvis, contenido y relaciones"
+      ],
+      "Enumerar y describir órganos genitales femeninos y relaciones pelvianas.",
+      "Objetivos Anatomía 2025",
+      "2027-01-14",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U33",
+      "Anatomía · Anatomía etaria",
+      "Anatomía etaria",
+      [
+        "Recién nacido, lactante, niño, adolescente, adulto y anciano"
+      ],
+      "Definir anatomía etaria y mencionar características por etapa vital.",
+      "Objetivos Anatomía 2025",
+      "2027-01-14",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-U34",
+      "Anatomía · Genitales masculinos",
+      "Genitales masculinos",
+      [
+        "Órganos internos y externos",
+        "Testículo y vías espermáticas",
+        "Pene, próstata y vesículas seminales"
+      ],
+      "Enumerar, ubicar y reconocer órganos genitales masculinos.",
+      "Objetivos Anatomía 2025",
+      "2027-01-14",
+      "anat-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "ANAT-F01",
+      "Anatomía · Temas de final",
+      "Lesión, adaptación, inclusiones y neoplasias",
+      [
+        "Lesión y adaptación celular",
+        "Inclusiones celulares",
+        "Célula neoplásica y neoplasias benignas y malignas"
+      ],
+      "Definir lesión, adaptación celular, inclusiones y diferencias entre neoplasias benignas y malignas.",
+      "Objetivos Anatomía 2025 (Temas de final)",
+      "2027-01-18",
+      "anat-examen",
+      "En riesgo de cobertura parcial por límite de tiempo"
+    ],
+    [
+      "ANAT-F02",
+      "Anatomía · Temas de final",
+      "Alteraciones anatómicas",
+      [
+        "Diabetes, marasmo, kwashiorkor, obesidad, hipovitaminosis, ateroesclerosis, síndrome de malabsorción, síndrome de Cushing, alcoholismo y síndrome nefrótico"
+      ],
+      "Definir alteraciones anatómicas y patología y mencionar cambios morfológicos en las patologías indicadas.",
+      "Objetivos Anatomía 2025 (Temas de final)",
+      "2027-01-18",
+      "anat-examen",
+      "En riesgo de cobertura parcial por límite de tiempo"
+    ],
+    [
+      "PLAN-U01",
+      "Planificación · Unidad 1",
+      "Concepto y funciones de la Administración",
+      [
+        "Planear, organizar, dirigir, controlar y coordinar",
+        "Organización: concepto y tipos",
+        "Organización formal e informal",
+        "Concepciones actuales de las organizaciones"
+      ],
+      "Conceptualizar la Administración, sus funciones y su objeto de estudio.",
+      "Programa 1C 2026 + bibliografía obligatoria",
+      "2027-01-20",
+      "plan-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "PLAN-U02",
+      "Planificación · Unidad 2",
+      "Administración: marco conceptual y evolución histórica",
+      [
+        "Escuelas de la Administración",
+        "La Administración aplicada al ámbito sanitario"
+      ],
+      "Reconocer la evolución histórica y las escuelas de la Administración aplicadas a salud.",
+      "Programa 1C 2026 + bibliografía obligatoria",
+      "2027-01-20",
+      "plan-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "PLAN-U03",
+      "Planificación · Unidad 3",
+      "Dirigir",
+      [
+        "Mando, liderazgo y estilos",
+        "Distribución del poder",
+        "Dirección, niveles intermedios y supervisión",
+        "Participación, democratización y delegación",
+        "Dirección aplicada al ámbito sanitario"
+      ],
+      "Analizar la función de dirección, liderazgo, poder y supervisión en el ámbito sanitario.",
+      "Programa 1C 2026 + bibliografía obligatoria",
+      "2027-01-20",
+      "plan-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "PLAN-U04",
+      "Planificación · Unidad 4",
+      "Organizar (1)",
+      [
+        "División del trabajo, autoridad, niveles y jerarquías",
+        "Organigrama, reglamento interno y manuales",
+        "Centralización y descentralización",
+        "Toma de decisiones",
+        "Comunicación formal e informal"
+      ],
+      "Comprender la estructura organizacional, toma de decisiones y comunicación en salud.",
+      "Programa 1C 2026 + bibliografía obligatoria",
+      "2027-01-20",
+      "plan-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "PLAN-U05",
+      "Planificación · Unidad 5",
+      "Organizar (2): Recursos humanos, materiales y presupuesto",
+      [
+        "Administración de Recursos Humanos en salud y situación en Argentina",
+        "Selección y evaluación de personal",
+        "Recursos materiales: clasificación y tipos de compra",
+        "Administración presupuestaria y principios presupuestarios"
+      ],
+      "Gestionar recursos humanos, materiales y financieros en organizaciones sanitarias.",
+      "Programa 1C 2026 + bibliografía obligatoria",
+      "2027-01-20",
+      "plan-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "PLAN-U06",
+      "Planificación · Unidad 6",
+      "Análisis de la situación de salud (ASIS)",
+      [
+        "Definición y condicionantes de la salud",
+        "Diagnóstico de salud vs ASIS",
+        "Objetivos, características y clasificaciones del ASIS"
+      ],
+      "Definir ASIS, diferenciarlo del diagnóstico de salud y reconocer sus clasificaciones.",
+      "Programa 1C 2026 + bibliografía obligatoria",
+      "2027-01-21",
+      "plan-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "PLAN-U07",
+      "Planificación · Unidad 7",
+      "Planear",
+      [
+        "Planificación sanitaria y sus características",
+        "Planificación normativa y estratégica",
+        "Decálogo y momentos de la planificación estratégica",
+        "Pensamiento estratégico"
+      ],
+      "Diferenciar planificación normativa y estratégica y aplicar momentos del pensamiento estratégico.",
+      "Programa 1C 2026 + bibliografía obligatoria",
+      "2027-01-21",
+      "plan-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "PLAN-U08",
+      "Planificación · Unidad 8",
+      "Programación",
+      [
+        "Programación Local Participativa (PLP)",
+        "Técnicas de programación y sujeto programador",
+        "Pasos de la PLP",
+        "Definición y priorización de problemas"
+      ],
+      "Aplicar la metodología de Programación Local Participativa y priorización de problemas.",
+      "Programa 1C 2026 + bibliografía obligatoria",
+      "2027-01-21",
+      "plan-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "PLAN-U09",
+      "Planificación · Unidad 9",
+      "Formulación de políticas",
+      [
+        "Política general y sectorial (salud)",
+        "Estrategia general y sanitaria",
+        "Procesos de formulación de políticas",
+        "Sistema de información y gestión sanitaria"
+      ],
+      "Comprender políticas, estrategias sanitarias, sistemas de información y gestión.",
+      "Programa 1C 2026 + bibliografía obligatoria",
+      "2027-01-21",
+      "plan-examen",
+      "Inicio desde cero"
+    ],
+    [
+      "PLAN-U10",
+      "Planificación · Unidad 10",
+      "Controlar y Coordinar",
+      [
+        "Elementos de control",
+        "Evaluación general y sanitaria",
+        "Normatización",
+        "Tipos de evaluación y aplicación programática"
+      ],
+      "Identificar elementos de control, normatización y tipos de evaluación en programas de salud.",
+      "Programa 1C 2026 + bibliografía obligatoria",
+      "2027-01-21",
+      "plan-examen",
+      "Inicio desde cero"
+    ]
+  ],
+  "jornadas": [
+    {
+      "id": "D-261224",
+      "date": "2026-12-24",
+      "type": "Estudio inicial",
+      "title": "Anatomía: Técnicas de estudio y OAB",
+      "temaIds": [
+        "ANAT-U01",
+        "ANAT-U02"
+      ],
+      "hours": "3 h",
+      "method": "Lectura analítica",
+      "activeTask": "Mapa de planos y ejes sin mirar apuntes.",
+      "festivo": "Nochebuena (flexibilizable)"
+    },
+    {
+      "id": "D-261225",
+      "date": "2026-12-25",
+      "type": "Descanso obligatorio",
+      "title": "Navidad (descanso obligatorio / flexible)",
+      "temaIds": [],
+      "hours": "0–2 h",
+      "method": "Descanso o repaso opcional",
+      "activeTask": "Tarjetas opcionales de articulaciones y accidentes óseos.",
+      "festivo": "Navidad"
+    },
+    {
+      "id": "D-261226",
+      "date": "2026-12-26",
+      "type": "Descanso obligatorio",
+      "title": "Descanso obligatorio",
+      "temaIds": [],
+      "hours": "0 h",
+      "method": "Descanso",
+      "activeTask": "Recuperación física y cognitiva.",
+      "festivo": ""
+    },
+    {
+      "id": "D-261227",
+      "date": "2026-12-27",
+      "type": "Descanso obligatorio",
+      "title": "Descanso obligatorio",
+      "temaIds": [],
+      "hours": "0 h",
+      "method": "Descanso",
+      "activeTask": "Recuperación física y cognitiva.",
+      "festivo": ""
+    },
+    {
+      "id": "D-261228",
+      "date": "2026-12-28",
+      "type": "Estudio inicial",
+      "title": "Anatomía: Generalidades y Miembro superior",
+      "temaIds": [
+        "ANAT-U03",
+        "ANAT-U04"
+      ],
+      "hours": "5 h",
+      "method": "Esquema y evocación oral",
+      "activeTask": "Esquema de surcos/plexo braquial y evocación oral de regiones.",
+      "festivo": ""
+    },
+    {
+      "id": "D-261229",
+      "date": "2026-12-29",
+      "type": "Estudio inicial",
+      "title": "Anatomía: Miembro inferior y Columna vertebral",
+      "temaIds": [
+        "ANAT-U05",
+        "ANAT-U06"
+      ],
+      "hours": "5 h",
+      "method": "Dibujo esquemático y preguntas abiertas",
+      "activeTask": "Dibujo de canales/vértebra tipo y preguntas abiertas.",
+      "festivo": ""
+    },
+    {
+      "id": "D-261230",
+      "date": "2026-12-30",
+      "type": "Estudio inicial",
+      "title": "Anatomía: Cráneo",
+      "temaIds": [
+        "ANAT-U07"
+      ],
+      "hours": "5 h",
+      "method": "Estudio topográfico",
+      "activeTask": "Recorrido de forámenes y elementos que atraviesan.",
+      "festivo": ""
+    },
+    {
+      "id": "D-261231",
+      "date": "2026-12-31",
+      "type": "Repaso integrador",
+      "title": "Repaso integrador: Anatomía U01 a U07",
+      "temaIds": [
+        "ANAT-U01",
+        "ANAT-U02",
+        "ANAT-U03",
+        "ANAT-U04",
+        "ANAT-U05",
+        "ANAT-U06",
+        "ANAT-U07"
+      ],
+      "hours": "3 h",
+      "method": "Repaso integrador y corrección de errores",
+      "activeTask": "Test de reconocimiento en láminas/Rx y corrección de errores.",
+      "festivo": "Fin de año (flexibilizable)"
+    },
+    {
+      "id": "D-270101",
+      "date": "2027-01-01",
+      "type": "Descanso obligatorio",
+      "title": "Año Nuevo (descanso obligatorio)",
+      "temaIds": [],
+      "hours": "0 h",
+      "method": "Descanso",
+      "activeTask": "Recuperación física y cognitiva.",
+      "festivo": "Año Nuevo"
+    },
+    {
+      "id": "D-270102",
+      "date": "2027-01-02",
+      "type": "Descanso obligatorio",
+      "title": "Descanso obligatorio",
+      "temaIds": [],
+      "hours": "0 h",
+      "method": "Descanso",
+      "activeTask": "Recuperación física y cognitiva.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270103",
+      "date": "2027-01-03",
+      "type": "Descanso obligatorio",
+      "title": "Descanso obligatorio",
+      "temaIds": [],
+      "hours": "0 h",
+      "method": "Descanso",
+      "activeTask": "Recuperación física y cognitiva.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270104",
+      "date": "2027-01-04",
+      "type": "Estudio inicial",
+      "title": "Anatomía: Generalidades SNC e Infratentorial",
+      "temaIds": [
+        "ANAT-U08",
+        "ANAT-U09"
+      ],
+      "hours": "5 h",
+      "method": "Trazado anatómico y evocación",
+      "activeTask": "Trazado de LCR/senos y pares craneales I, V, VII, IX, X y XII.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270105",
+      "date": "2027-01-05",
+      "type": "Estudio inicial",
+      "title": "Anatomía: Supratentorial, SNA y SNE",
+      "temaIds": [
+        "ANAT-U10",
+        "ANAT-U11"
+      ],
+      "hours": "5 h",
+      "method": "Esquematización funcional",
+      "activeTask": "Polígono de Willis/núcleos y esquema SNA/SNE.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270106",
+      "date": "2027-01-06",
+      "type": "Estudio inicial",
+      "title": "Anatomía: Vías de conducción, Corazón y mediastino",
+      "temaIds": [
+        "ANAT-U12",
+        "ANAT-U13"
+      ],
+      "hours": "5 h",
+      "method": "Secuenciación y topografía",
+      "activeTask": "Secuencia de vías ascendentes/descendentes y mediastino.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270107",
+      "date": "2027-01-07",
+      "type": "Estudio inicial",
+      "title": "Anatomía: Respiratorio, Tórax y Abdomen",
+      "temaIds": [
+        "ANAT-U14",
+        "ANAT-U15",
+        "ANAT-U16"
+      ],
+      "hours": "5 h",
+      "method": "Cuadro comparativo",
+      "activeTask": "Cuadro comparativo de tórax, abdomen y conducto inguinal.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270108",
+      "date": "2027-01-08",
+      "type": "Estudio inicial",
+      "title": "Anatomía: Antropometría, Composición corporal y Digestivo",
+      "temaIds": [
+        "ANAT-U17",
+        "ANAT-U18",
+        "ANAT-U19"
+      ],
+      "hours": "5 h",
+      "method": "Lectura analítica e integración",
+      "activeTask": "Puntos antropométricos, grasa corporal y generalidades digestivas.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270109",
+      "date": "2027-01-09",
+      "type": "Descanso obligatorio",
+      "title": "Descanso obligatorio",
+      "temaIds": [],
+      "hours": "0 h",
+      "method": "Descanso",
+      "activeTask": "Recuperación física y cognitiva.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270110",
+      "date": "2027-01-10",
+      "type": "Descanso obligatorio",
+      "title": "Descanso obligatorio",
+      "temaIds": [],
+      "hours": "0 h",
+      "method": "Descanso",
+      "activeTask": "Recuperación física y cognitiva.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270111",
+      "date": "2027-01-11",
+      "type": "Estudio inicial",
+      "title": "Anatomía: Cavidad bucal, Cuello, Faringe y Peritoneo",
+      "temaIds": [
+        "ANAT-U20",
+        "ANAT-U21",
+        "ANAT-U22",
+        "ANAT-U23"
+      ],
+      "hours": "5 h",
+      "method": "Estudio topográfico",
+      "activeTask": "Cavidad bucal, cuello, faringe y recintos peritoneales.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270112",
+      "date": "2027-01-12",
+      "type": "Estudio inicial",
+      "title": "Anatomía: Bazo, Estómago, Hígado, Vía biliar y Páncreas",
+      "temaIds": [
+        "ANAT-U24",
+        "ANAT-U25",
+        "ANAT-U26",
+        "ANAT-U27"
+      ],
+      "hours": "5 h",
+      "method": "Evocación oral",
+      "activeTask": "Pedículo hepático, porta, biliar y páncreas en voz alta.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270113",
+      "date": "2027-01-13",
+      "type": "Estudio inicial",
+      "title": "Anatomía: Intestinos, Riñón y Retroperitoneo",
+      "temaIds": [
+        "ANAT-U28",
+        "ANAT-U29",
+        "ANAT-U30",
+        "ANAT-U31"
+      ],
+      "hours": "5 h",
+      "method": "Esquematización y evocación",
+      "activeTask": "Intestino, riñón, retroperitoneo y suprarrenal.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270114",
+      "date": "2027-01-14",
+      "type": "Estudio inicial",
+      "title": "Anatomía: Pelvis, Genitales y Anatomía etaria",
+      "temaIds": [
+        "ANAT-U32",
+        "ANAT-U33",
+        "ANAT-U34"
+      ],
+      "hours": "5 h",
+      "method": "Síntesis comparativa",
+      "activeTask": "Pelvis, genitales y anatomía etaria.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270115",
+      "date": "2027-01-15",
+      "type": "Repaso integrador",
+      "title": "Repaso integrador: Anatomía U08 a U34",
+      "temaIds": [
+        "ANAT-U08",
+        "ANAT-U09",
+        "ANAT-U10",
+        "ANAT-U11",
+        "ANAT-U12",
+        "ANAT-U13",
+        "ANAT-U14",
+        "ANAT-U15",
+        "ANAT-U16",
+        "ANAT-U17",
+        "ANAT-U18",
+        "ANAT-U19",
+        "ANAT-U20",
+        "ANAT-U21",
+        "ANAT-U22",
+        "ANAT-U23",
+        "ANAT-U24",
+        "ANAT-U25",
+        "ANAT-U26",
+        "ANAT-U27",
+        "ANAT-U28",
+        "ANAT-U29",
+        "ANAT-U30",
+        "ANAT-U31",
+        "ANAT-U32",
+        "ANAT-U33",
+        "ANAT-U34"
+      ],
+      "hours": "5 h",
+      "method": "Simulacro oral cronometrado",
+      "activeTask": "Simulacro oral cronometrado con objetivos en mano.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270116",
+      "date": "2027-01-16",
+      "type": "Descanso obligatorio",
+      "title": "Descanso obligatorio",
+      "temaIds": [],
+      "hours": "0 h",
+      "method": "Descanso",
+      "activeTask": "Recuperación física y cognitiva.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270117",
+      "date": "2027-01-17",
+      "type": "Descanso obligatorio",
+      "title": "Descanso obligatorio",
+      "temaIds": [],
+      "hours": "0 h",
+      "method": "Descanso",
+      "activeTask": "Recuperación física y cognitiva.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270118",
+      "date": "2027-01-18",
+      "type": "Simulacro",
+      "title": "Simulacro final de Anatomía",
+      "temaIds": [
+        "ANAT-U01",
+        "ANAT-U02",
+        "ANAT-U03",
+        "ANAT-U04",
+        "ANAT-U05",
+        "ANAT-U06",
+        "ANAT-U07",
+        "ANAT-U08",
+        "ANAT-U09",
+        "ANAT-U10",
+        "ANAT-U11",
+        "ANAT-U12",
+        "ANAT-U13",
+        "ANAT-U14",
+        "ANAT-U15",
+        "ANAT-U16",
+        "ANAT-U17",
+        "ANAT-U18",
+        "ANAT-U19",
+        "ANAT-U20",
+        "ANAT-U21",
+        "ANAT-U22",
+        "ANAT-U23",
+        "ANAT-U24",
+        "ANAT-U25",
+        "ANAT-U26",
+        "ANAT-U27",
+        "ANAT-U28",
+        "ANAT-U29",
+        "ANAT-U30",
+        "ANAT-U31",
+        "ANAT-U32",
+        "ANAT-U33",
+        "ANAT-U34",
+        "ANAT-F01",
+        "ANAT-F02"
+      ],
+      "hours": "5 h",
+      "method": "Simulacro oral y revisión de errores",
+      "activeTask": "Defensa oral completa y revisión de lagunas en temas ROJO/AMARILLO.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270119",
+      "date": "2027-01-19",
+      "type": "Examen",
+      "title": "Examen de Anatomía",
+      "temaIds": [],
+      "hours": "0 h",
+      "method": "Evaluación",
+      "activeTask": "Rendir examen de Anatomía.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270120",
+      "date": "2027-01-20",
+      "type": "Estudio inicial",
+      "title": "Planificación: Unidades 1 a 5",
+      "temaIds": [
+        "PLAN-U01",
+        "PLAN-U02",
+        "PLAN-U03",
+        "PLAN-U04",
+        "PLAN-U05"
+      ],
+      "hours": "5 h",
+      "method": "Síntesis estructurada",
+      "activeTask": "Síntesis de funciones, escuelas, dirección y recursos.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270121",
+      "date": "2027-01-21",
+      "type": "Estudio inicial",
+      "title": "Planificación: Unidades 6 a 10",
+      "temaIds": [
+        "PLAN-U06",
+        "PLAN-U07",
+        "PLAN-U08",
+        "PLAN-U09",
+        "PLAN-U10"
+      ],
+      "hours": "5 h",
+      "method": "Cuadro integrador",
+      "activeTask": "Cuadro ASIS, planificación estratégica, PLP y evaluación.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270122",
+      "date": "2027-01-22",
+      "type": "Repaso integrador",
+      "title": "Repaso integrador: Planificación U01 a U10",
+      "temaIds": [
+        "PLAN-U01",
+        "PLAN-U02",
+        "PLAN-U03",
+        "PLAN-U04",
+        "PLAN-U05",
+        "PLAN-U06",
+        "PLAN-U07",
+        "PLAN-U08",
+        "PLAN-U09",
+        "PLAN-U10"
+      ],
+      "hours": "5 h",
+      "method": "Preguntas abiertas y defensa",
+      "activeTask": "Preguntas abiertas integradoras y defensa de casos.",
+      "festivo": ""
+    },
+    {
+      "id": "D-270123",
+      "date": "2027-01-23",
+      "type": "Examen",
+      "title": "Examen de Planificación y Administración General y Sanitaria",
+      "temaIds": [],
+      "hours": "0 h",
+      "method": "Evaluación",
+      "activeTask": "Rendir examen de Planificación y Administración General y Sanitaria.",
+      "festivo": ""
+    }
+  ]
+}
