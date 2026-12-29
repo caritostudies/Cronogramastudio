@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuaderno de Estudio — Bromatología y Técnica Dietética</title>
+  <link rel="stylesheet" href="https://caritostudies.github.io/Cronogramastudio/estilo.css">
+  <style>
+    :root {
+      --bg: #E1EFEC;
+      --card: #FFFFFF;
+      --sidebar: #B3D2E3;
+      --sidebar-text: #1F3A4D;
+      --btn: #2F6585;
+      --btn-text: #FFFFFF;
+      --text: #1F3A4D;
+      --accent: #1F3A4D;
+      --sage: #C4D6D4;
+      --slate: #A8D1F0;
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <strong>Cuaderno de Estudio</strong>
+    <button class="mobile-toggle" id="mobileToggle">Menú</button>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <aside id="sidebar">
+    <div class="brand">
+      <h1>Cuaderno de Estudio</h1>
+      <span>Bromatología y Técnica Dietética · UBA</span>
+    </div>
+    <nav id="nav">
+      <button class="nav-btn active" data-view="dashboard">Panel Principal</button>
+      <button class="nav-btn" data-view="subject-BRO">Bromatología</button>
+      <button class="nav-btn" data-view="subject-TD">Técnica Dietética</button>
+      <button class="nav-btn" data-view="schedule">Cronograma Diario</button>
+      <button class="nav-btn" data-view="topics">Seguimiento por Tema</button>
+      <button class="nav-btn" data-view="reviews">Repasos Pendientes <span class="nav-badge" id="revBadge">0</span></button>
+      <button class="nav-btn" data-view="stats">Estadísticas</button>
+      <button class="nav-btn" data-view="settings">Respaldo y Ajustes</button>
+    </nav>
+    <div class="profile-card">
+      <div class="avatar">L</div>
+      <div class="profile-info">
+        <strong>Lic. en nutrición</strong>
+        <span>Facultad de Medicina · UBA</span>
+        <span>3er año · 2026</span>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main"></main>
+  <div id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'cuaderno_estudio_milena_v1';
+
+      const SUBJECTS = [
+        {
+          id: 'BRO',
+          name: 'Bromatología',
+          short: 'BRO',
+          examModality: 'Oral y escrito',
+          defaultExamDate: '2027-02-05',
+          material: 'Cronograma de cursada DOC-20260814-WA0001 (sin charlas)'
+        },
+        {
+          id: 'TD',
+          name: 'Técnica Dietética',
+          short: 'TD',
+          examModality: 'Oral y escrito',
+          defaultExamDate: '2027-02-23',
+          material: 'CONTENIDOS - Milena López Attías.pdf y programa-tecnica-dietetica-2026.docx'
+        }
+      ];
+
+      const BASE_TOPICS = [
+        // BROMATOLOGÍA
+        {
+          id: 'BRO-U01', subject: 'BRO', unit: 'Bloque 1',
+          title: 'Presentación, calidad integral y sanitaria, métodos de conservación',
+          subtopics: ['Introducción a la materia', 'Calidad integral', 'Calidad sanitaria (factores I y E)', 'Definiciones', 'Métodos de conservación'],
+          objective: 'Distinguir factores intrínsecos y extrínsecos de calidad sanitaria y fundamentos de los métodos de conservación.',
+          material: 'Cronograma de cursada BRO (clases 13/03, 20/03, 27/03)'
+        },
+        {
+          id: 'BRO-U02', subject: 'BRO', unit: 'Bloque 2',
+          title: 'Rotulado, rotulado frontal, legislación (CAA), BPM y PCC',
+          subtopics: ['Rotulado y rotulado frontal', 'Legislación (CAA)', 'Calidad sanitaria (BPM)', 'Bromatología y Nutrición aplicada', 'Puntos críticos de control (normas optativas)'],
+          objective: 'Aplicar criterios normativos del CAA, rotulado frontal, BPM y puntos críticos de control.',
+          material: 'Cronograma de cursada BRO (clases 17/04, 24/04, 08/05)'
+        },
+        {
+          id: 'BRO-U03', subject: 'BRO', unit: 'Bloque 3',
+          title: 'Huevo y aditivos',
+          subtopics: ['Huevo', 'Aditivos'],
+          objective: 'Reconocer aspectos bromatológicos del huevo y criterios de uso y control de aditivos alimentarios.',
+          material: 'Cronograma de cursada BRO (clases 15/05, 22/05)'
+        },
+        {
+          id: 'BRO-U04', subject: 'BRO', unit: 'Bloque 4',
+          title: 'Sistemas alimenticios, proteínas y pardeamiento',
+          subtopics: ['Sistemas alimenticios', 'Proteínas', 'Pardeamiento enzimático', 'Pardeamiento no enzimático'],
+          objective: 'Explicar el comportamiento de proteínas en sistemas alimenticios y diferenciar pardeamiento enzimático y no enzimático.',
+          material: 'Cronograma de cursada BRO (clase 29/05)'
+        },
+        {
+          id: 'BRO-U05', subject: 'BRO', unit: 'Bloque 5',
+          title: 'Carnes, agua y azúcares',
+          subtopics: ['Carnes', 'Agua', 'Azúcares'],
+          objective: 'Integrar propiedades bromatológicas y sanitarias de carnes, agua y azúcares.',
+          material: 'Cronograma de cursada BRO (clase 05/06)'
+        },
+        {
+          id: 'BRO-U06', subject: 'BRO', unit: 'Bloque 6',
+          title: 'Lácteos',
+          subtopics: ['Lácteos', 'Evaluación de rótulos de leche fresca, tetra brick y yogures'],
+          objective: 'Analizar requisitos sanitarios y criterios de evaluación de leches y derivados lácteos.',
+          material: 'Cronograma de cursada BRO (clases 26/06, 03/07)'
+        },
+        {
+          id: 'BRO-U07', subject: 'BRO', unit: 'Bloque 7',
+          title: 'Aceites y envases',
+          subtopics: ['Aceites', 'Envases y tipos de envases para evaluar'],
+          objective: 'Evaluar criterios de calidad de aceites y adecuación sanitaria de envases alimentarios.',
+          material: 'Cronograma de cursada BRO (clases 03/07, 17/07)'
+        },
+        {
+          id: 'BRO-U08', subject: 'BRO', unit: 'Bloque 8',
+          title: 'Cereales',
+          subtopics: ['Cereales', 'Rótulos de arroz, panes y galletitas con y sin sellos de advertencia'],
+          objective: 'Caracterizar cereales y analizar su rotulado nutricional y sellos de advertencia.',
+          material: 'Cronograma de cursada BRO (clase 07/08)'
+        },
+        {
+          id: 'BRO-U09', subject: 'BRO', unit: 'Bloque 9',
+          title: 'Servicio de alimentos, sistemas de calidad, microbiología aplicada y desarrollo de productos',
+          subtopics: ['Servicio de alimentos', 'Sistemas de calidad', 'Microbiología aplicada', 'Desarrollo de productos'],
+          objective: 'Relacionar inocuidad microbiana, sistemas de calidad y desarrollo de productos alimenticios.',
+          material: 'Cronograma de cursada BRO (clase 14/08)'
+        },
+        {
+          id: 'BRO-U10', subject: 'BRO', unit: 'Bloque 10',
+          title: 'Vegetales, fibra y fitoquímicos',
+          subtopics: ['Vegetales', 'Fibra', 'Fitoquímicos'],
+          objective: 'Describir características bromatológicas de vegetales, fibra alimentaria y fitoquímicos.',
+          material: 'Cronograma de cursada BRO (clase 21/08)'
+        },
+        {
+          id: 'BRO-U11', subject: 'BRO', unit: 'Bloque 11',
+          title: 'Preproducción y producción',
+          subtopics: ['Preproducción: gestión y control de materia prima', 'Producción: gestión y control de la elaboración'],
+          objective: 'Organizar criterios de gestión y control de materia prima y de la elaboración en servicios de alimentos.',
+          material: 'Cronograma de cursada BRO (clase 18/09)'
+        },
+        {
+          id: 'BRO-U12', subject: 'BRO', unit: 'Bloque 12',
+          title: 'Bebidas estimulantes y bebidas fermentadas',
+          subtopics: ['Bebidas estimulantes', 'Bebidas fermentadas'],
+          objective: 'Analizar las características bromatológicas de bebidas estimulantes y fermentadas.',
+          material: 'Cronograma de cursada BRO (clase 30/10 · Libro gris: capítulo 13)'
+        },
+
+        // TÉCNICA DIETÉTICA
+        {
+          id: 'TD-U01', subject: 'TD', unit: 'Unidad 1',
+          title: 'Conceptos generales y operaciones básicas',
+          subtopics: ['Técnica dietética: concepto', 'Criterios cuantitativos y técnicas de medición (peso y volumen)', 'Receta coquinaria: concepto, secuencias y tipos', 'Procedimientos mecánicos, físicos, químicos y biológicos', 'Buenas prácticas de manufactura'],
+          objective: 'Operar criterios cuantitativos, secuencias de preparación y terminología técnica en la formulación de alimentos.',
+          material: 'Programa TD 2026 (Unidad 1) y Contenidos (1 y 2)'
+        },
+        {
+          id: 'TD-U02', subject: 'TD', unit: 'Unidad 2',
+          title: 'Bases físico-químicas para el manejo de los alimentos',
+          subtopics: ['Energía, masa, peso y densidad', 'Viscosidad y tensión superficial', 'Vapor y presión de vapor', 'Calor y temperatura'],
+          objective: 'Conocer las bases físicas y químicas para interpretar los fenómenos que ocurren en los alimentos.',
+          material: 'Programa TD 2026 (Unidad 2) y Contenidos (6)'
+        },
+        {
+          id: 'TD-U03', subject: 'TD', unit: 'Unidad 3',
+          title: 'Mecanismos de transferencia de calor, cocción, congelación y envasado',
+          subtopics: ['Mecanismos de transferencia de calor y factores', 'Métodos de cocción', 'Enfriamiento y congelación de alimentos', 'Envasado, tipos de envases y modificaciones'],
+          objective: 'Aplicar mecanismos de transferencia de calor, métodos de cocción y conservación térmica minimizando pérdidas.',
+          material: 'Programa TD 2026 (Unidad 3)'
+        },
+        {
+          id: 'TD-U04', subject: 'TD', unit: 'Unidad 4',
+          title: 'Agua, dispersiones acuosas y coloides',
+          subtopics: ['Propiedades y cambios de estado del agua', 'Ebullición y actividad de agua', 'Dureza del agua', 'Dispersiones acuosas y coloides: clasificación y propiedades'],
+          objective: 'Explicar actividad de agua, cambios de fase, dureza y estabilidad de sistemas dispersos y coloides.',
+          material: 'Programa TD 2026 (Unidad 4) y Contenidos (3 y 4)'
+        },
+        {
+          id: 'TD-U05', subject: 'TD', unit: 'Unidad 5',
+          title: 'Grasas y aceites',
+          subtopics: ['Propiedades físicas y químicas', 'Consistencia y aplicaciones en la preparación', 'Grasa como medio de transferencia de calor', 'Química de la fritura y efecto sobre los alimentos'],
+          objective: 'Interpretar propiedades de lípidos y los cambios químicos durante la cocción en medio lipídico.',
+          material: 'Programa TD 2026 (Unidad 5) y Contenidos (10)'
+        },
+        {
+          id: 'TD-U06', subject: 'TD', unit: 'Unidad 6',
+          title: 'Lácteos',
+          subtopics: ['Composición química y estado físico', 'Modificaciones por calor y acción ácida', 'Leches modificadas y tratamientos de conservación', 'Crema de leche: batido, volumen y estabilidad'],
+          objective: 'Analizar modificaciones de la leche y los factores que determinan la estabilidad de la crema batida.',
+          material: 'Programa TD 2026 (Unidad 6) y Contenidos (16)'
+        },
+        {
+          id: 'TD-U07', subject: 'TD', unit: 'Unidad 7',
+          title: 'Huevos, proteínas y espumas',
+          subtopics: ['Proteínas: estructura, desnaturalización y propiedades funcionales', 'Huevos: estructura, composición y conservación', 'Batido, espuma y estadios', 'Factores que influyen en la estabilidad y aplicaciones'],
+          objective: 'Describir las propiedades funcionales de las proteínas del huevo y la formación de espumas estables.',
+          material: 'Programa TD 2026 (Unidad 7) y Contenidos (14 y 15)'
+        },
+        {
+          id: 'TD-U08', subject: 'TD', unit: 'Unidad 8',
+          title: 'Carnes',
+          subtopics: ['Composición química, estructura y cualidades', 'Cortes, clasificación y denominación', 'Modificaciones por calor y métodos de cocción', 'Mecanismos de pérdida durante la cocción'],
+          objective: 'Seleccionar métodos de cocción según el corte cárnico controlando pérdidas y terneza.',
+          material: 'Programa TD 2026 (Unidad 8) y Contenidos (19)'
+        },
+        {
+          id: 'TD-U09', subject: 'TD', unit: 'Unidad 9',
+          title: 'Cereales y pastas',
+          subtopics: ['Estructura y composición química de cereales', 'Cocción de cereales y factores que influyen', 'Pastas: definición, clasificación, preparación y cocción'],
+          objective: 'Explicar los factores que regulan la cocción de cereales y la elaboración y cocción de pastas.',
+          material: 'Programa TD 2026 (Unidad 9) y Contenidos (9)'
+        },
+        {
+          id: 'TD-U10', subject: 'TD', unit: 'Unidad 10',
+          title: 'Legumbres y semillas',
+          subtopics: ['Estructura y composición química de legumbres', 'Cocción de legumbres secas y factores', 'Semillas: estructura, composición y usos'],
+          objective: 'Determinar las condiciones óptimas de remojo y cocción de legumbres secas y el uso de semillas.',
+          material: 'Programa TD 2026 (Unidad 10) y Contenidos (11)'
+        },
+        {
+          id: 'TD-U11', subject: 'TD', unit: 'Unidad 11',
+          title: 'Almidones y salsas',
+          subtopics: ['Estructura física y química y funciones', 'Calor húmedo: gelatinización, gelificación y retrogradación', 'Factores que influyen en la viscosidad del gel', 'Calor seco: dextrinización y salsas'],
+          objective: 'Diferenciar gelatinización, gelificación, retrogradación y dextrinización en el control de salsas y geles.',
+          material: 'Programa TD 2026 (Unidad 11) y Contenidos (8)'
+        },
+        {
+          id: 'TD-U12', subject: 'TD', unit: 'Unidad 12',
+          title: 'Harinas y gluten',
+          subtopics: ['Composición química y tipos de harinas', 'Gluten: componentes, formación y desarrollo', 'Propiedades y factores que influyen en su estructura'],
+          objective: 'Relacionar la composición de las harinas con la formación, desarrollo y propiedades del gluten.',
+          material: 'Programa TD 2026 (Unidad 12) y Contenidos (12)'
+        },
+        {
+          id: 'TD-U13', subject: 'TD', unit: 'Unidad 13',
+          title: 'Panificación',
+          subtopics: ['Definición, tipos y agentes físicos, químicos y biológicos', 'Elementos básicos, métodos y etapas de elaboración', 'Modificaciones en cada etapa', 'Características del pan fresco y envejecimiento'],
+          objective: 'Describir la acción de agentes leudantes, las etapas de panificación y el envejecimiento del pan.',
+          material: 'Programa TD 2026 (Unidad 13) y Contenidos (12)'
+        },
+        {
+          id: 'TD-U14', subject: 'TD', unit: 'Unidad 14',
+          title: 'Amasados de pastelería y repostería',
+          subtopics: ['Concepto, componentes y manipulación', 'Influencia de las proporciones de los componentes', 'Modificaciones por cocción'],
+          objective: 'Evaluar cómo las proporciones y la manipulación definen la estructura de los amasados de pastelería.',
+          material: 'Programa TD 2026 (Unidad 14) y Contenidos (13)'
+        },
+        {
+          id: 'TD-U15', subject: 'TD', unit: 'Unidad 15',
+          title: 'Vegetales',
+          subtopics: ['Estructura, composición química y pigmentos', 'Clasificación y modificaciones por calor', 'Procedimientos de cocción', 'Pérdidas de nutrientes y factores que la determinan'],
+          objective: 'Seleccionar técnicas de cocción que preserven pigmentos y minimicen pérdidas de nutrientes en vegetales.',
+          material: 'Programa TD 2026 (Unidad 15) y Contenidos (17)'
+        },
+        {
+          id: 'TD-U16', subject: 'TD', unit: 'Unidad 16',
+          title: 'Frutas',
+          subtopics: ['Estructura y composición química', 'Modificaciones por calor y métodos de cocción', 'Jaleas y pectinas: características', 'Preparaciones a base de frutas'],
+          objective: 'Comprender las modificaciones térmicas de las frutas y el rol de las pectinas en jaleas.',
+          material: 'Programa TD 2026 (Unidad 16) y Contenidos (18)'
+        },
+        {
+          id: 'TD-U17', subject: 'TD', unit: 'Unidad 17',
+          title: 'Azúcares, confitería y postres congelados',
+          subtopics: ['Tipos y propiedades organolépticas, físicas y químicas', 'Poder edulcorante y sustitutos de la sacarosa', 'Preparaciones con sacarosa y confitería', 'Postres congelados y helados'],
+          objective: 'Analizar propiedades de azúcares y edulcorantes y su aplicación en confitería y helados.',
+          material: 'Programa TD 2026 (Unidad 17) y Contenidos (7 y 16)'
+        },
+        {
+          id: 'TD-U18', subject: 'TD', unit: 'Unidad 18',
+          title: 'Evaluación sensorial de los alimentos',
+          subtopics: ['Concepto y sentidos', 'Atributos y descriptores', 'Concepto de consistencia y vocabulario técnico'],
+          objective: 'Utilizar vocabulario y descriptores técnicos para caracterizar sensorialmente alimentos y sistemas.',
+          material: 'Programa TD 2026 (Unidad 18) y Contenidos (5)'
+        },
+        {
+          id: 'TD-U19', subject: 'TD', unit: 'Unidad 19',
+          title: 'Infusiones',
+          subtopics: ['Cacao', 'Café', 'Té', 'Yerba mate: componentes, tipos, propiedades y preparación'],
+          objective: 'Describir componentes, propiedades y procedimientos de preparación de infusiones.',
+          material: 'Programa TD 2026 (Unidad 19)'
+        },
+        {
+          id: 'TD-U20', subject: 'TD', unit: 'Unidad 20',
+          title: 'Condimentos',
+          subtopics: ['Condimentos y especias', 'Tipos', 'Utilización en las preparaciones'],
+          objective: 'Clasificar condimentos y especias y su función tecnológica y sensorial en preparaciones.',
+          material: 'Programa TD 2026 (Unidad 20) y Contenidos (20)'
+        }
+      ];
+
+      // --- Date helpers (local timezone safe) ---
+      function toISO(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseISO(str) {
+        if (!str) return new Date();
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function addDays(str, n) {
+        const dt = parseISO(str);
+        dt.setDate(dt.getDate() + n);
+        return toISO(dt);
+      }
+
+      function diffDays(a, b) {
+        const d1 = parseISO(a);
+        const d2 = parseISO(b);
+        return Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+      }
+
+      function formatShort(str) {
+        if (!str) return '—';
+        const dt = parseISO(str);
+        const days = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+        return `${days[dt.getDay()]} ${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      function getDeviceToday() {
+        return toISO(new Date());
+      }
+
+      function getToday(state) {
+        return state.settings.testDate || getDeviceToday();
+      }
+
+      function getTraffic(score) {
+        const s = Number(score) || 0;
+        if (s >= 80) return { label: 'VERDE', pill: 'pill-grn', fill: 'fill-grn' };
+        if (s >= 50) return { label: 'AMARILLO', pill: 'pill-yel', fill: 'fill-yel' };
+        return { label: 'ROJO', pill: 'pill-red', fill: 'fill-red' };
+      }
+
+      function defaultState() {
+        const topics = {};
+        BASE_TOPICS.forEach(t => {
+          const subMap = {};
+          t.subtopics.forEach((_, idx) => { subMap[idx] = 0; });
+          topics[t.id] = {
+            mastery: 0,
+            subMastery: subMap,
+            notes: '',
+            status: 'pendiente',
+            lastStudied: null,
+            nextReview: null,
+            reviewStage: 0,
+            history: []
+          };
+        });
+
+        return {
+          settings: {
+            startDate: '2026-12-29',
+            exams: { BRO: '2027-02-05', TD: '2027-02-23' },
+            studyDays: [2, 3, 4, 5, 6, 0], // Mar, Mié, Jue, Vie, Sáb, Dom (1=Lun descanso)
+            hoursPerDay: 7,
+            testDate: ''
+          },
+          topics,
+          dayStatus: {}, // { 'YYYY-MM-DD': 'hecho' | 'pendiente' }
+          manualMoves: {}, // { topicId: 'YYYY-MM-DD' }
+          schedule: [],
+          overflowWarnings: [],
+          ui: {
+            view: 'dashboard',
+            scheduleMode: 'semanal',
+            scheduleFilter: 'ALL',
+            selectedDate: '2026-12-29',
+            openDays: {},
+            openTopics: {}
+          }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const st = defaultState();
+            rebuildSchedule(st);
+            return st;
+          }
+          const parsed = JSON.parse(raw);
+          const base = defaultState();
+          const merged = Object.assign(base, parsed);
+          merged.settings = Object.assign(base.settings, parsed.settings || {});
+          merged.settings.exams = Object.assign(base.settings.exams, (parsed.settings && parsed.settings.exams) || {});
+          merged.ui = Object.assign(base.ui, parsed.ui || {});
+          BASE_TOPICS.forEach(t => {
+            if (!merged.topics[t.id]) merged.topics[t.id] = base.topics[t.id];
+          });
+          if (!Array.isArray(merged.schedule) || merged.schedule.length === 0) {
+            rebuildSchedule(merged);
+          }
+          return merged;
+        } catch (e) {
+          const st = defaultState();
+          rebuildSchedule(st);
+          return st;
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      function nextStudyDay(dateStr, studyDays, maxDate) {
+        let cur = dateStr;
+        for (let i = 0; i < 60; i++) {
+          cur = addDays(cur, 1);
+          if (maxDate && cur > maxDate) return null;
+          if (studyDays.includes(parseISO(cur).getDay())) return cur;
+        }
+        return null;
+      }
+
+      function addStudyDays(dateStr, count, studyDays, maxDate) {
+        let cur = dateStr;
+        let added = 0;
+        for (let i = 0; i < 120 && added < count; i++) {
+          cur = addDays(cur, 1);
+          if (maxDate && cur > maxDate) return null;
+          if (studyDays.includes(parseISO(cur).getDay())) added++;
+        }
+        return added === count ? cur : null;
+      }
+
+      function rebuildSchedule(state) {
+        const today = getToday(state);
+        const start = state.settings.startDate > today ? state.settings.startDate : today;
+        const exams = state.settings.exams;
+        const maxExam = exams.BRO > exams.TD ? exams.BRO : exams.TD;
+        const studyDays = state.settings.studyDays.slice();
+        const holidays = new Set(['2026-12-31', '2027-01-01']);
+
+        // Keep past days if any already completed
+        const kept = (state.schedule || []).filter(d => d.date < start && state.dayStatus[d.date] === 'hecho');
+
+        // Unfinished topics ordered by exam date
+        const pendingBRO = BASE_TOPICS.filter(t => t.subject === 'BRO' && state.topics[t.id].status !== 'dominado');
+        const pendingTD = BASE_TOPICS.filter(t => t.subject === 'TD' && state.topics[t.id].status !== 'dominado');
+
+        const days = [];
+        let cur = start;
+        let broIdx = 0;
+        let tdIdx = 0;
+
+        while (cur <= maxExam) {
+          const dow = parseISO(cur).getDay();
+          const isStudy = studyDays.includes(dow);
+          const isBROExam = cur === exams.BRO;
+          const isTDExam = cur === exams.TD;
+          const isHoliday = holidays.has(cur);
+
+          if (isBROExam || isTDExam) {
+            days.push({
+              date: cur,
+              type: 'Examen',
+              holiday: isHoliday,
+              subjects: [isBROExam ? 'BRO' : 'TD'],
+              topicIds: [],
+              hours: 0,
+              note: isBROExam ? 'FINAL DE BROMATOLOGÍA (Oral y escrito)' : 'FINAL DE TÉCNICA DIETÉTICA (Oral y escrito)'
+            });
+          } else if (!isStudy) {
+            days.push({
+              date: cur,
+              type: 'Descanso obligatorio',
+              holiday: isHoliday,
+              subjects: [],
+              topicIds: [],
+              hours: 0,
+              note: 'Día de descanso obligatorio'
+            });
+          } else {
+            const topicIds = [];
+            const subjects = [];
+            if (cur < exams.BRO && broIdx < pendingBRO.length) {
+              topicIds.push(pendingBRO[broIdx].id);
+              subjects.push('BRO');
+              broIdx++;
+            }
+            if (cur < exams.TD && tdIdx < pendingTD.length) {
+              topicIds.push(pendingTD[tdIdx].id);
+              subjects.push('TD');
+              tdIdx++;
+            }
+
+            let type = 'Estudio inicial';
+            let note = 'Lectura analítica, esquema sin mirar apuntes y recuperación activa.';
+            if (topicIds.length === 0) {
+              const targetSub = cur < exams.BRO ? 'BRO' : 'TD';
+              const daysToTarget = diffDays(cur, exams[targetSub]);
+              type = daysToTarget <= 5 ? 'Simulacro' : 'Repaso integrador';
+              subjects.push(targetSub);
+              note = type === 'Simulacro'
+                ? 'Simulacro escrito y defensa oral cronometrada sin apuntes.'
+                : 'Recuperación activa integradora de temas en ROJO y AMARILLO.';
+            }
+
+            days.push({
+              date: cur,
+              type,
+              holiday: isHoliday,
+              subjects,
+              topicIds,
+              hours: Number(state.settings.hoursPerDay) || 7,
+              note
+            });
+          }
+          cur = addDays(cur, 1);
+        }
+
+        const overflow = [];
+        if (broIdx < pendingBRO.length) {
+          overflow.push(`Bromatología: quedan ${pendingBRO.length - broIdx} tema(s) fuera del rango hasta ${formatShort(exams.BRO)}.`);
+        }
+        if (tdIdx < pendingTD.length) {
+          overflow.push(`Técnica Dietética: quedan ${pendingTD.length - tdIdx} tema(s) fuera del rango hasta ${formatShort(exams.TD)}.`);
+        }
+
+        // Apply manual topic moves
+        Object.keys(state.manualMoves || {}).forEach(tid => {
+          const dest = state.manualMoves[tid];
+          days.forEach(d => {
+            d.topicIds = d.topicIds.filter(id => id !== tid);
+          });
+          const targetDay = days.find(d => d.date === dest);
+          if (targetDay && !targetDay.topicIds.includes(tid)) {
+            targetDay.topicIds.push(tid);
+            const tObj = BASE_TOPICS.find(t => t.id === tid);
+            if (tObj && !targetDay.subjects.includes(tObj.subject)) targetDay.subjects.push(tObj.subject);
+          }
+        });
+
+        // Recalculate nextReview for topics without manual completed review
+        days.forEach(d => {
+          d.topicIds.forEach(tid => {
+            const tData = state.topics[tid];
+            const tObj = BASE_TOPICS.find(t => t.id === tid);
+            if (tData && !tData.nextReview && tObj) {
+              const examDate = exams[tObj.subject];
+              const nr = nextStudyDay(d.date, studyDays, addDays(examDate, -1));
+              tData.nextReview = nr;
+            }
+          });
+        });
+
+        state.schedule = kept.concat(days);
+        state.overflowWarnings = overflow;
+      }
+
+      let state = loadState();
+
+      function getDueReviews() {
+        const today = getToday(state);
+        const overdue = [];
+        const dueToday = [];
+        const upcoming = [];
+
+        BASE_TOPICS.forEach(t => {
+          const td = state.topics[t.id];
+          if (!td.nextReview) return;
+          const examDate = state.settings.exams[t.subject];
+          if (td.nextReview > examDate) return;
+          const item = { topic: t, data: td, date: td.nextReview };
+          if (td.nextReview < today) overdue.push(item);
+          else if (td.nextReview === today) dueToday.push(item);
+          else upcoming.push(item);
+        });
+
+        upcoming.sort((a, b) => a.date.localeCompare(b.date));
+        return { overdue, dueToday, upcoming };
+      }
+
+      function getSubjectStats(subId) {
+        const list = BASE_TOPICS.filter(t => t.subject === subId);
+        const sum = list.reduce((acc, t) => acc + (Number(state.topics[t.id].mastery) || 0), 0);
+        const avg = list.length ? Math.round(sum / list.length) : 0;
+
+        const daysForSub = state.schedule.filter(d => d.subjects && d.subjects.includes(subId) && d.type !== 'Examen');
+        const doneDays = daysForSub.filter(d => state.dayStatus[d.date] === 'hecho').length;
+        const schedPct = daysForSub.length ? Math.round((doneDays / daysForSub.length) * 100) : 0;
+
+        let red = 0, yel = 0, grn = 0;
+        list.forEach(t => {
+          const m = Number(state.topics[t.id].mastery) || 0;
+          if (m >= 80) grn++;
+          else if (m >= 50) yel++;
+          else red++;
+        });
+        return { total: list.length, avg, schedPct, red, yel, grn, list };
+      }
+
+      function updateBadge() {
+        const { overdue, dueToday } = getDueReviews();
+        const badge = document.getElementById('revBadge');
+        if (badge) badge.textContent = String(overdue.length + dueToday.length);
+      }
+
+      function setView(view) {
+        state.ui.view = view;
+        saveState(state);
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.view === view);
+        });
+        closeMobileMenu();
+        render();
+      }
+
+      function closeMobileMenu() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('overlay').classList.remove('show');
+      }
+
+      // --- Renders ---
+      function renderDashboard(main) {
+        const today = getToday(state);
+        const todayCard = state.schedule.find(d => d.date === today);
+        const { overdue, dueToday, upcoming } = getDueReviews();
+        const bro = getSubjectStats('BRO');
+        const td = getSubjectStats('TD');
+        const overallAvg = Math.round((bro.avg + td.avg) / 2);
+        const overallSched = Math.round((bro.schedPct + td.schedPct) / 2);
+        const ovTr = getTraffic(overallAvg);
+        const under80 = BASE_TOPICS.filter(t => (Number(state.topics[t.id].mastery) || 0) < 80).length;
+
+        const daysToBRO = Math.max(0, diffDays(today, state.settings.exams.BRO));
+        const daysToTD = Math.max(0, diffDays(today, state.settings.exams.TD));
+
+        main.innerHTML = `
+          <div class="section-head">
+            <h2>Panel Principal</h2>
+            <p>Resumen diario de Bromatología y Técnica Dietética · Lic. en nutrición (UBA)</p>
+          </div>
+          ${state.overflowWarnings.length ? `<div class="card" style="margin-bottom:16px"><strong>Aviso de planificación:</strong> ${state.overflowWarnings.join(' ')}</div>` : ''}
+          <div class="dash-grid">
+            <div class="card">
+              <h3>1. Mi objetivo de hoy</h3>
+              <p><strong>Fecha:</strong> ${formatShort(today)} (${today})</p>
+              <p><strong>Jornada:</strong> ${todayCard ? todayCard.type : 'Sin jornada programada'}</p>
+              <p><strong>Recuperación activa:</strong> ${todayCard ? todayCard.note : 'Descansá o ajustá la fecha de inicio en Ajustes.'}</p>
+              <p><strong>Repasos de hoy:</strong> ${dueToday.length} · <strong>Atrasados:</strong> ${overdue.length}</p>
+              ${todayCard && todayCard.topicIds.length ? `<p><strong>Temas:</strong> ${todayCard.topicIds.join(', ')}</p>` : ''}
+            </div>
+
+            <div class="card">
+              <h3>2. Fechas de Examen</h3>
+              <p><strong>Bromatología:</strong> ${formatShort(state.settings.exams.BRO)} · faltan <strong>${daysToBRO}</strong> días (Oral y escrito)</p>
+              <div class="progress-track"><div class="progress-fill ${getTraffic(bro.schedPct).fill}" style="width:${bro.schedPct}%"></div></div>
+              <p style="margin-top:12px"><strong>Técnica Dietética:</strong> ${formatShort(state.settings.exams.TD)} · faltan <strong>${daysToTD}</strong> días (Oral y escrito)</p>
+              <div class="progress-track"><div class="progress-fill ${getTraffic(td.schedPct).fill}" style="width:${td.schedPct}%"></div></div>
+            </div>
+
+            <div class="card">
+              <h3>3. Avance de la Materia</h3>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span>Cronograma completado</span>
+                <span>${overallSched}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill ${getTraffic(overallSched).fill}" style="width:${overallSched}%"></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+                <span>Dominio real autoevaluado</span>
+                <span>${overallAvg}% (${ovTr.label})</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill ${ovTr.fill}" style="width:${overallAvg}%"></div></div>
+              <p style="margin-top:10px">Temas bajo 80%: <strong>${under80}</strong> de ${BASE_TOPICS.length}</p>
+            </div>
+
+            <div class="card">
+              <h3>4. Repasos Espaciados</h3>
+              <p><strong>Atrasados:</strong> ${overdue.length}</p>
+              <p><strong>Para hoy:</strong> ${dueToday.length}</p>
+              <p><strong>Próximos:</strong> ${upcoming.length}</p>
+              <button class="btn" id="goReviewsBtn" style="margin-top:10px">Ir a Repasos Pendientes</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('goReviewsBtn').addEventListener('click', () => setView('reviews'));
+      }
+
+      function renderSubject(main, subId) {
+        const sub = SUBJECTS.find(s => s.id === subId);
+        const st = getSubjectStats(subId);
+        const tr = getTraffic(st.avg);
+
+        const items = st.list.map(t => {
+          const td = state.topics[t.id];
+          const ttr = getTraffic(td.mastery);
+          return `
+            <div class="card" style="margin-bottom:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <strong>${t.id} · ${t.title}</strong>
+                <span class="pill ${ttr.pill}">${td.mastery}% (${ttr.label})</span>
+              </div>
+              <p style="margin:6px 0">${t.objective}</p>
+              <small>${t.material}</small>
+            </div>
+          `;
+        }).join('');
+
+        main.innerHTML = `
+          <div class="section-head">
+            <h2>${sub.name}</h2>
+            <p>Examen: ${formatShort(state.settings.exams[subId])} · Modalidad: ${sub.examModality}</p>
+          </div>
+          <div class="card" style="margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span>Dominio promedio</span>
+              <span>${st.avg}% (${tr.label})</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill ${tr.fill}" style="width:${st.avg}%"></div></div>
+            <p style="margin-top:10px">
+              <span class="pill pill-red">Rojo: ${st.red}</span>
+              <span class="pill pill-yel">Amarillo: ${st.yel}</span>
+              <span class="pill pill-grn">Verde: ${st.grn}</span>
+            </p>
+          </div>
+          ${items}
+        `;
+      }
+
+      function renderSchedule(main) {
+        const mode = state.ui.scheduleMode;
+        const filter = state.ui.scheduleFilter;
+        const today = getToday(state);
+
+        let list = state.schedule.filter(d => {
+          if (filter === 'ALL') return true;
+          return (d.subjects && d.subjects.includes(filter)) || d.type === 'Descanso obligatorio';
+        });
+
+        let contentHTML = '';
+        if (mode === 'diaria') {
+          const sel = state.ui.selectedDate || today;
+          const day = state.schedule.find(d => d.date === sel) || state.schedule[0];
+          contentHTML = day ? renderDayCard(day, true) : '<p>Sin jornadas.</p>';
+        } else if (mode === 'semanal') {
+          const selDt = parseISO(state.ui.selectedDate || today);
+          const dayOfWeek = selDt.getDay(); // 0=Dom, 1=Lun
+          const diffToMon = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+          const mon = new Date(selDt);
+          mon.setDate(selDt.getDate() + diffToMon);
+          const weekDates = [];
+          for (let i = 0; i < 7; i++) {
+            const c = new Date(mon);
+            c.setDate(mon.getDate() + i);
+            weekDates.push(toISO(c));
+          }
+          const weekDays = weekDates.map(dt => list.find(d => d.date === dt) || {
+            date: dt, type: 'Fuera de rango', subjects: [], topicIds: [], hours: 0, note: 'Sin actividad programada.'
+          });
+          contentHTML = weekDays.map(d => renderDayCard(d, !!state.ui.openDays[d.date])).join('');
+        } else {
+          // mensual
+          const selDt = parseISO(state.ui.selectedDate || today);
+          const year = selDt.getFullYear();
+          const month = selDt.getMonth();
+          const first = new Date(year, month, 1);
+          const lastDay = new Date(year, month + 1, 0).getDate();
+          const startPad = first.getDay() === 0 ? 6 : first.getDay() - 1;
+          let cells = '';
+          for (let i = 0; i < startPad; i++) cells += `<div class="card"></div>`;
+          for (let d = 1; d <= lastDay; d++) {
+            const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            const found = state.schedule.find(x => x.date === iso);
+            cells += `
+              <div class="card ${found && found.type === 'Descanso obligatorio' ? 'day-rest' : ''}" data-pick="${iso}" style="cursor:pointer;padding:8px">
+                <strong>${d}</strong><br>
+                <small>${found ? found.type : '—'}</small>
+              </div>
+            `;
+          }
+          contentHTML = `<div class="month-grid">${cells}</div>`;
+        }
+
+        main.innerHTML = `
+          <div class="section-head">
+            <h2>Cronograma Diario</h2>
+            <p>Vistas diaria, semanal (lunes a domingo) y mensual · Lunes = descanso obligatorio</p>
+          </div>
+          <div class="card" style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button class="btn ${mode === 'diaria' ? '' : 'btn-soft'}" data-mode="diaria">Diaria</button>
+            <button class="btn ${mode === 'semanal' ? '' : 'btn-soft'}" data-mode="semanal">Semanal</button>
+            <button class="btn ${mode === 'mensual' ? '' : 'btn-soft'}" data-mode="mensual">Mensual</button>
+            <select id="schedFilter">
+              <option value="ALL" ${filter === 'ALL' ? 'selected' : ''}>Todas las materias</option>
+              <option value="BRO" ${filter === 'BRO' ? 'selected' : ''}>Solo Bromatología</option>
+              <option value="TD" ${filter === 'TD' ? 'selected' : ''}>Solo Técnica Dietética</option>
+            </select>
+            <input type="date" id="schedDatePick" value="${state.ui.selectedDate || today}">
+          </div>
+          <div id="schedBody">${contentHTML}</div>
+        `;
+
+        main.querySelectorAll('[data-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.ui.scheduleMode = btn.dataset.mode;
+            saveState(state);
+            renderSchedule(main);
+          });
+        });
+
+        document.getElementById('schedFilter').addEventListener('change', e => {
+          state.ui.scheduleFilter = e.target.value;
+          saveState(state);
+          renderSchedule(main);
+        });
+
+        document.getElementById('schedDatePick').addEventListener('change', e => {
+          state.ui.selectedDate = e.target.value;
+          saveState(state);
+          renderSchedule(main);
+        });
+
+        main.querySelectorAll('[data-pick]').forEach(cell => {
+          cell.addEventListener('click', () => {
+            state.ui.selectedDate = cell.dataset.pick;
+            state.ui.scheduleMode = 'diaria';
+            saveState(state);
+            renderSchedule(main);
+          });
+        });
+
+        bindDayCardEvents(main);
+      }
+
+      function renderDayCard(day, isOpen) {
+        const isRest = day.type === 'Descanso obligatorio';
+        const isDone = state.dayStatus[day.date] === 'hecho';
+        const topicsHTML = (day.topicIds || []).map(tid => {
+          const t = BASE_TOPICS.find(x => x.id === tid);
+          if (!t) return '';
+          return `
+            <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--sage)">
+              <strong>${t.id} · ${t.title}</strong>
+              <p>${t.objective}</p>
+              <label>Reprogramar tema: <input type="date" class="move-topic" data-tid="${t.id}" value="${day.date}"></label>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="day-card ${isRest ? 'day-rest' : ''} ${isOpen ? 'open' : ''}" data-day="${day.date}">
+            <div class="day-header" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:8px;flex-wrap:wrap">
+              <div>
+                <strong>${formatShort(day.date)}</strong> · ${day.type} ${day.holiday ? '<span class="pill pill-yel">Fecha festiva</span>' : ''}
+              </div>
+              <div>
+                ${day.hours ? `<span>${day.hours} h</span> ` : ''}
+                ${isDone ? '<span class="pill pill-grn">Hecho</span>' : ''}
+              </div>
+            </div>
+            <div class="day-details">
+              <p>${day.note || ''}</p>
+              ${topicsHTML}
+              ${!isRest && day.type !== 'Fuera de rango' ? `
+                <div style="margin-top:10px">
+                  <button class="btn toggle-done" data-date="${day.date}">${isDone ? 'Marcar como pendiente' : 'Marcar como hecha'}</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function bindDayCardEvents(container) {
+        container.querySelectorAll('.day-header').forEach(hdr => {
+          hdr.addEventListener('click', () => {
+            const card = hdr.closest('.day-card');
+            const dt = card.dataset.day;
+            const willOpen = !card.classList.contains('open');
+            card.classList.toggle('open', willOpen);
+            state.ui.openDays[dt] = willOpen;
+            saveState(state);
+          });
+        });
+
+        container.querySelectorAll('.toggle-done').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const dt = btn.dataset.date;
+            state.dayStatus[dt] = state.dayStatus[dt] === 'hecho' ? 'pendiente' : 'hecho';
+            saveState(state);
+            showToast(`Jornada ${formatShort(dt)} actualizada.`);
+            renderSchedule(container);
+          });
+        });
+
+        container.querySelectorAll('.move-topic').forEach(inp => {
+          inp.addEventListener('change', e => {
+            const tid = e.target.dataset.tid;
+            const dest = e.target.value;
+            if (!dest) return;
+            state.manualMoves[tid] = dest;
+            rebuildSchedule(state);
+            saveState(state);
+            showToast(`${tid} reprogramado para ${formatShort(dest)}.`);
+            renderSchedule(container);
+          });
+        });
+      }
+
+      function renderTopics(main) {
+        main.innerHTML = `
+          <div class="section-head">
+            <h2>Seguimiento por Tema</h2>
+            <p>Ajustá el dominio con el deslizador o por subtemas (promedian el tema automáticamente).</p>
+          </div>
+          <div id="topicsList">
+            ${BASE_TOPICS.map(t => {
+              const td = state.topics[t.id];
+              const tr = getTraffic(td.mastery);
+              const subHTML = t.subtopics.map((stName, idx) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+                  <span>${stName}</span>
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <input type="range" min="0" max="100" value="${td.subMastery[idx] || 0}" class="sub-slider" data-tid="${t.id}" data-idx="${idx}">
+                    <span class="sub-val" data-tid="${t.id}" data-idx="${idx}">${td.subMastery[idx] || 0}%</span>
+                  </div>
+                </div>
+              `).join('');
+              const histHTML = (td.history || []).slice(-3).reverse().map(h => `<li>${h.date}: ${h.note} (${h.score}%)</li>`).join('');
+
+              return `
+                <div class="topic-card" id="tc-${t.id}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                    <strong>${t.id} · ${t.title}</strong>
+                    <span class="pill ${tr.pill}" id="pill-${t.id}">${td.mastery}% (${tr.label})</span>
+                  </div>
+                  <div style="margin:8px 0;display:flex;align-items:center;gap:10px">
+                    <label>Dominio tema:</label>
+                    <input type="range" min="0" max="100" value="${td.mastery}" class="topic-slider" data-tid="${t.id}" style="flex:1">
+                  </div>
+                  <div class="subtopics-box">
+                    ${subHTML}
+                  </div>
+                  <div style="margin-top:8px">
+                    <textarea class="topic-notes" data-tid="${t.id}" rows="2" placeholder="Observaciones y errores frecuentes..." style="width:100%">${td.notes || ''}</textarea>
+                  </div>
+                  ${histHTML ? `<ul style="margin:6px 0 0 18px;font-size:0.9em">${histHTML}</ul>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        main.querySelectorAll('.topic-slider').forEach(sl => {
+          sl.addEventListener('input', e => {
+            const tid = e.target.dataset.tid;
+            const val = Number(e.target.value);
+            state.topics[tid].mastery = val;
+            state.topics[tid].status = val >= 80 ? 'dominado' : val > 0 ? 'en repaso' : 'pendiente';
+            const tr = getTraffic(val);
+            const pill = document.getElementById(`pill-${tid}`);
+            if (pill) {
+              pill.className = `pill ${tr.pill}`;
+              pill.textContent = `${val}% (${tr.label})`;
+            }
+            saveState(state);
+          });
+        });
+
+        main.querySelectorAll('.sub-slider').forEach(sl => {
+          sl.addEventListener('input', e => {
+            const tid = e.target.dataset.tid;
+            const idx = e.target.dataset.idx;
+            const val = Number(e.target.value);
+            state.topics[tid].subMastery[idx] = val;
+            const valEl = main.querySelector(`.sub-val[data-tid="${tid}"][data-idx="${idx}"]`);
+            if (valEl) valEl.textContent = `${val}%`;
+
+            const tObj = BASE_TOPICS.find(x => x.id === tid);
+            const sum = tObj.subtopics.reduce((a, _, i) => a + (Number(state.topics[tid].subMastery[i]) || 0), 0);
+            const avg = Math.round(sum / tObj.subtopics.length);
+            state.topics[tid].mastery = avg;
+            state.topics[tid].status = avg >= 80 ? 'dominado' : avg > 0 ? 'en repaso' : 'pendiente';
+            const topSlider = main.querySelector(`.topic-slider[data-tid="${tid}"]`);
+            if (topSlider) topSlider.value = avg;
+            const tr = getTraffic(avg);
+            const pill = document.getElementById(`pill-${tid}`);
+            if (pill) {
+              pill.className = `pill ${tr.pill}`;
+              pill.textContent = `${avg}% (${tr.label})`;
+            }
+            saveState(state);
+          });
+        });
+
+        main.querySelectorAll('.topic-notes').forEach(ta => {
+          ta.addEventListener('input', e => {
+            state.topics[e.target.dataset.tid].notes = e.target.value;
+            saveState(state);
+          });
+        });
+      }
+
+      function renderReviews(main) {
+        const { overdue, dueToday, upcoming } = getDueReviews();
+        const renderItem = item => {
+          const t = item.topic;
+          const td = item.data;
+          const tr = getTraffic(td.mastery);
+          return `
+            <div class="rev-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <strong>${t.id} · ${t.title}</strong>
+                <span class="pill ${tr.pill}">${td.mastery}% (${tr.label})</span>
+              </div>
+              <p style="margin:6px 0">Próximo repaso: <strong>${formatShort(item.date)}</strong> · Objetivo: ${t.objective}</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn rev-action" data-tid="${t.id}" data-res="ok">Satisfactorio</button>
+                <button class="btn btn-soft rev-action" data-tid="${t.id}" data-res="partial">Parcial</button>
+                <button class="btn btn-soft rev-action" data-tid="${t.id}" data-res="fail">Insatisfactorio</button>
+              </div>
+            </div>
+          `;
+        };
+
+        main.innerHTML = `
+          <div class="section-head">
+            <h2>Repasos Pendientes</h2>
+            <p>Intervalos adaptativos: Satisfactorio (7–14 días hábiles), Parcial (2–3 días hábiles), Insatisfactorio (día siguiente).</p>
+          </div>
+          <h3>Atrasados (${overdue.length})</h3>
+          ${overdue.length ? overdue.map(renderItem).join('') : '<p>No tenés repasos atrasados.</p>'}
+          <h3>Para hoy (${dueToday.length})</h3>
+          ${dueToday.length ? dueToday.map(renderItem).join('') : '<p>No tenés repasos para hoy.</p>'}
+          <h3>Próximos (${upcoming.length})</h3>
+          ${upcoming.length ? upcoming.slice(0, 12).map(renderItem).join('') : '<p>Sin próximos repasos programados.</p>'}
+        `;
+
+        main.querySelectorAll('.rev-action').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tid = btn.dataset.tid;
+            const res = btn.dataset.res;
+            const tObj = BASE_TOPICS.find(x => x.id === tid);
+            const td = state.topics[tid];
+            const today = getToday(state);
+            const examLimit = addDays(state.settings.exams[tObj.subject], -1);
+
+            let newScore = td.mastery;
+            let stepDays = 1;
+            let label = 'Insatisfactorio';
+            if (res === 'ok') {
+              newScore = Math.min(100, Math.max(80, td.mastery + 20));
+              stepDays = td.reviewStage >= 2 ? 14 : 7;
+              td.reviewStage = (td.reviewStage || 0) + 1;
+              label = 'Satisfactorio';
+            } else if (res === 'partial') {
+              newScore = Math.min(79, Math.max(50, td.mastery + 10));
+              stepDays = 3;
+              label = 'Parcial';
+            } else {
+              newScore = Math.max(0, Math.min(49, td.mastery - 10));
+              stepDays = 1;
+              td.reviewStage = 0;
+            }
+
+            td.mastery = newScore;
+            td.lastStudied = today;
+            td.status = newScore >= 80 ? 'dominado' : 'en repaso';
+            const nextDate = addStudyDays(today, stepDays, state.settings.studyDays, examLimit);
+            td.nextReview = nextDate;
+            td.history = td.history || [];
+            td.history.push({ date: today, note: `Repaso ${label}`, score: newScore });
+
+            saveState(state);
+            updateBadge();
+            showToast(`${tid}: ${label}. Próximo repaso: ${nextDate ? formatShort(nextDate) : 'previo al examen'}.`);
+            renderReviews(main);
+          });
+        });
+      }
+
+      function renderStats(main) {
+        const bro = getSubjectStats('BRO');
+        const td = getSubjectStats('TD');
+        const totalRed = bro.red + td.red;
+        const totalYel = bro.yel + td.yel;
+        const totalGrn = bro.grn + td.grn;
+
+        main.innerHTML = `
+          <div class="section-head">
+            <h2>Estadísticas</h2>
+            <p>Estado global de dominio y distribución por semáforo.</p>
+          </div>
+          <div class="dash-grid">
+            <div class="kpi-box card"><h3>Bromatología</h3><p>${bro.avg}% dominio promedio</p><p>${bro.schedPct}% cronograma</p></div>
+            <div class="kpi-box card"><h3>Técnica Dietética</h3><p>${td.avg}% dominio promedio</p><p>${td.schedPct}% cronograma</p></div>
+            <div class="kpi-box card"><h3>Semáforo Global</h3><p><span class="pill pill-red">Rojo: ${totalRed}</span> <span class="pill pill-yel">Amarillo: ${totalYel}</span> <span class="pill pill-grn">Verde: ${totalGrn}</span></p></div>
+          </div>
+        `;
+      }
+
+      function renderSettings(main) {
+        const s = state.settings;
+        const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+        const checks = dayNames.map((name, idx) => `
+          <label style="margin-right:10px">
+            <input type="checkbox" class="study-day-chk" value="${idx}" ${s.studyDays.includes(idx) ? 'checked' : ''}> ${name}
+          </label>
+        `).join('');
+
+        main.innerHTML = `
+          <div class="section-head">
+            <h2>Respaldo y Ajustes</h2>
+            <p>Editá fechas, días de estudio y horas. "Guardar y recalcular" rearma lo pendiente sin borrar tu historial.</p>
+          </div>
+          <div class="card" style="margin-bottom:16px">
+            <div class="form-grid">
+              <div class="field"><label>Fecha de inicio</label><input type="date" id="setStart" value="${s.startDate}"></div>
+              <div class="field"><label>Final Bromatología</label><input type="date" id="setBRO" value="${s.exams.BRO}"></div>
+              <div class="field"><label>Final Técnica Dietética</label><input type="date" id="setTD" value="${s.exams.TD}"></div>
+              <div class="field"><label>Horas por día</label><input type="number" id="setHours" min="1" max="16" value="${s.hoursPerDay}"></div>
+              <div class="field"><label>Fecha de prueba (opcional)</label><input type="date" id="setTestDate" value="${s.testDate || ''}"></div>
+            </div>
+            <div style="margin:12px 0"><strong>Días de estudio:</strong><br>${checks}</div>
+            <button class="btn" id="saveRecalcBtn">Guardar y recalcular</button>
+          </div>
+
+          <div class="card">
+            <h3>Respaldo de datos</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <button class="btn" id="exportBtn">Exportar .json</button>
+              <label class="btn btn-soft" style="cursor:pointer">Importar .json <input type="file" id="importFile" accept=".json" style="display:none"></label>
+              <button class="btn btn-soft" id="resetBtn">Reiniciar datos</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('saveRecalcBtn').addEventListener('click', () => {
+          const days = Array.from(main.querySelectorAll('.study-day-chk:checked')).map(c => Number(c.value));
+          if (!days.length) {
+            showToast('Elegí al menos un día de estudio.');
+            return;
+          }
+          state.settings.startDate = document.getElementById('setStart').value || state.settings.startDate;
+          state.settings.exams.BRO = document.getElementById('setBRO').value || state.settings.exams.BRO;
+          state.settings.exams.TD = document.getElementById('setTD').value || state.settings.exams.TD;
+          state.settings.hoursPerDay = Number(document.getElementById('setHours').value) || 7;
+          state.settings.testDate = document.getElementById('setTestDate').value || '';
+          state.settings.studyDays = days;
+          rebuildSchedule(state);
+          saveState(state);
+          updateBadge();
+          showToast('Cronograma recalculado correctamente.');
+        });
+
+        document.getElementById('exportBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'respaldo-cuaderno-estudio.json';
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Respaldo exportado.');
+        });
+
+        document.getElementById('importFile').addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            try {
+              const obj = JSON.parse(ev.target.result);
+              state = obj;
+              saveState(state);
+              updateBadge();
+              render();
+              showToast('Respaldo importado con éxito.');
+            } catch (err) {
+              showToast('Archivo JSON inválido.');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        let resetConfirm = false;
+        document.getElementById('resetBtn').addEventListener('click', e => {
+          if (!resetConfirm) {
+            resetConfirm = true;
+            e.target.textContent = 'Confirmar reinicio';
+            showToast('Tocá de nuevo para confirmar el reinicio.');
+            setTimeout(() => { resetConfirm = false; e.target.textContent = 'Reiniciar datos'; }, 4000);
+            return;
+          }
+          localStorage.removeItem(STORAGE_KEY);
+          state = defaultState();
+          rebuildSchedule(state);
+          saveState(state);
+          updateBadge();
+          render();
+          showToast('Datos reiniciados.');
+        });
+      }
+
+      function render() {
+        const main = document.getElementById('main');
+        const v = state.ui.view;
+        updateBadge();
+        if (v === 'dashboard') renderDashboard(main);
+        else if (v === 'subject-BRO') renderSubject(main, 'BRO');
+        else if (v === 'subject-TD') renderSubject(main, 'TD');
+        else if (v === 'schedule') renderSchedule(main);
+        else if (v === 'topics') renderTopics(main);
+        else if (v === 'reviews') renderReviews(main);
+        else if (v === 'stats') renderStats(main);
+        else if (v === 'settings') renderSettings(main);
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => setView(btn.dataset.view));
+      });
+
+      document.getElementById('mobileToggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('open');
+        document.getElementById('overlay').classList.toggle('show');
+      });
+
+      document.getElementById('overlay').addEventListener('click', closeMobileMenu);
+
+      render();
+    })();
+  </script>
+  <script src="https://caritostudies.github.io/Cronogramastudio/mascota.js"></script>
+</body>
+</html>
