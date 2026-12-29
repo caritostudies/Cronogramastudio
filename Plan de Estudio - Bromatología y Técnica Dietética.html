@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan de Estudio · Nutrición (Bromatología y Técnica Dietética)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #E1EFEC;
+      --card: #FFFFFF;
+      --sidebar: #B3D2E3;
+      --sidebar-text: #1F3A4D;
+      --btn: #2F6585;
+      --accent: #C2D0E9;
+      --accent-2: #A8D1F0;
+      --accent-3: #C4D6D4;
+      --text: #1F3A4D;
+      --text-muted: #4A6A7E;
+      --red: #D9534F;
+      --red-bg: #FDECEA;
+      --yellow: #E6A23C;
+      --yellow-bg: #FDF6EC;
+      --green: #48A868;
+      --green-bg: #EAF6EE;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(31, 58, 77, 0.06);
+      --border: 1px solid rgba(31, 58, 77, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(31, 58, 77, 0.055) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Lora', Georgia, Cambria, serif;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Layout & Sidebar */
+    aside {
+      width: 270px;
+      background-color: var(--sidebar);
+      color: var(--sidebar-text);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 40;
+      padding: 24px 18px;
+      box-shadow: 2px 0 16px rgba(31, 58, 77, 0.08);
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 8px 12px 18px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(31, 58, 77, 0.14);
+      color: var(--sidebar-text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--sidebar-text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .nav-btn.active {
+      background: var(--btn);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(47, 101, 133, 0.22);
+    }
+
+    .profile-card {
+      margin-top: 16px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.52);
+      border-radius: 14px;
+      border: 1px solid rgba(31, 58, 77, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .profile-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--btn);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .profile-info {
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--sidebar-text);
+    }
+
+    .profile-info strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* Mobile header */
+    .mobile-header {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: var(--sidebar);
+      color: var(--sidebar-text);
+      padding: 0 16px;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 35;
+      box-shadow: 0 2px 10px rgba(31, 58, 77, 0.08);
+    }
+
+    .hamburger {
+      background: var(--btn);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 58, 77, 0.35);
+      z-index: 38;
+    }
+
+    /* Main Content */
+    main {
+      margin-left: 270px;
+      flex: 1;
+      padding: 32px 36px 64px;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .page-header {
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .page-header h1 {
+      font-size: 1.85rem;
+      line-height: 1.2;
+    }
+
+    .page-subtitle {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-top: 4px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    /* Cards & Grids */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: var(--border);
+    }
+
+    .card h2 {
+      font-size: 1.22rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-yellow { background: var(--yellow-bg); color: #9E6814; }
+    .badge-green { background: var(--green-bg); color: #2D7A47; }
+    .badge-accent { background: var(--accent); color: var(--text); }
+    .badge-accent-2 { background: var(--accent-2); color: var(--text); }
+    .badge-muted { background: var(--accent-3); color: var(--text); }
+
+    /* Buttons & Inputs */
+    .btn {
+      background: var(--btn);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--btn);
+      border: 1px solid var(--btn);
+    }
+
+    .btn-soft {
+      background: var(--accent);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    select, input[type="date"], input[type="text"], textarea {
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #F8FCFB;
+      border: 1px solid rgba(31, 58, 77, 0.18);
+      border-radius: 10px;
+      padding: 8px 12px;
+      outline: none;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--btn);
+      box-shadow: 0 0 0 3px rgba(47, 101, 133, 0.12);
+    }
+
+    textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    /* Progress Bars */
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background-color: #E7F0EE;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(31, 58, 77, 0.04),
+        rgba(31, 58, 77, 0.04) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    /* Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #DCE8E5;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--btn);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(31, 58, 77, 0.28);
+      cursor: pointer;
+    }
+
+    /* Filters Bar */
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+      background: var(--card);
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: var(--border);
+    }
+
+    .tab-btn {
+      background: #EEF5F3;
+      color: var(--text);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--btn);
+      color: #FFFFFF;
+    }
+
+    /* Schedule Cards & Rest Days */
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rest-line {
+      background: rgba(196, 214, 212, 0.45);
+      border: 1px dashed rgba(31, 58, 77, 0.22);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-card {
+      background: var(--card);
+      border-radius: 14px;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .day-card.exam-card {
+      border: 2px solid var(--btn);
+      background: linear-gradient(135deg, #FFFFFF 0%, #F0F7FB 100%);
+    }
+
+    .day-header {
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .day-header:hover {
+      background: #F9FCFB;
+    }
+
+    .day-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .day-date {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .day-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .day-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .day-body {
+      display: none;
+      padding: 0 20px 18px;
+      border-top: 1px solid rgba(31, 58, 77, 0.08);
+      background: #FAFCFB;
+    }
+
+    .day-card.open .day-body {
+      display: block;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      padding-top: 14px;
+    }
+
+    .detail-block h4 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .subtopic-list {
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+
+    /* Monthly Calendar */
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .month-weekday {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 0;
+    }
+
+    .cal-cell {
+      background: var(--card);
+      border: var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.78rem;
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border: none;
+    }
+
+    .cal-cell.rest {
+      background: rgba(196, 214, 212, 0.45);
+    }
+
+    .cal-cell.exam {
+      background: var(--accent-2);
+      border: 1px solid var(--btn);
+      font-weight: 700;
+    }
+
+    .cal-cell.today {
+      outline: 2px solid var(--btn);
+      outline-offset: -2px;
+    }
+
+    .cal-cell.done {
+      background: var(--green-bg);
+    }
+
+    /* Topic Card */
+    .topic-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px 20px;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .topic-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .topic-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 10px 0 12px;
+    }
+
+    .history-list {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-left: 16px;
+    }
+
+    /* Stats */
+    .stats-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--btn);
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--text);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(31, 58, 77, 0.25);
+      animation: fadeInUp 0.2s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 58, 77, 0.4);
+      z-index: 90;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 12px 36px rgba(31, 58, 77, 0.22);
+    }
+
+    .modal h3 {
+      margin-bottom: 10px;
+    }
+
+    .modal p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .muted { color: var(--text-muted); }
+    .small { font-size: 0.84rem; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 14px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 14px; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      main {
+        padding: 24px 20px 60px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-header {
+        display: flex;
+      }
+      aside {
+        transform: translateX(-100%);
+      }
+      aside.open {
+        transform: translateX(0);
+      }
+      .sidebar-overlay.open {
+        display: block;
+      }
+      main {
+        margin-left: 0;
+        padding: 78px 16px 60px;
+      }
+      .month-grid {
+        gap: 4px;
+      }
+      .cal-cell {
+        min-height: 58px;
+        padding: 5px;
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Top Header -->
+  <div class="mobile-header">
+    <span class="serif" style="font-weight:700; font-size:1.05rem;">Plan de Estudio · Nutrición</span>
+    <button class="hamburger" id="menuToggle" aria-label="Abrir menú">☰</button>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar">
+    <div class="brand">Plan de Estudio · Nutrición</div>
+    <ul class="nav-list">
+      <li><button class="nav-btn active" data-section="panel">🏠 Panel Principal</button></li>
+      <li><button class="nav-btn" data-section="broma">🧫 Bromatología</button></li>
+      <li><button class="nav-btn" data-section="td">🍳 Técnica Dietética</button></li>
+      <li><button class="nav-btn" data-section="cronograma">📅 Cronograma Diario</button></li>
+      <li><button class="nav-btn" data-section="temas">📚 Seguimiento por Tema</button></li>
+      <li><button class="nav-btn" data-section="repasos">🔁 Repasos Pendientes</button></li>
+      <li><button class="nav-btn" data-section="estadisticas">📊 Estadísticas</button></li>
+      <li><button class="nav-btn" data-section="ajustes">⚙️ Respaldo y Ajustes</button></li>
+    </ul>
+
+    <div class="profile-card">
+      <div class="profile-avatar">🎓</div>
+      <div class="profile-info">
+        <strong>Lic. en Nutrición</strong>
+        Facultad de Medicina · UBA<br>
+        2026 · 3er año
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main>
+    <!-- PANEL PRINCIPAL -->
+    <section id="sec-panel" class="section active">
+      <div class="page-header">
+        <div>
+          <h1>Panel Principal</h1>
+          <div class="page-subtitle" id="panelDateSubtitle">Cargando fecha...</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Card 1 -->
+        <div class="card">
+          <h2>1. Mi objetivo de hoy</h2>
+          <div id="dashTodayContent"></div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <h2>2. Fechas de Examen</h2>
+          <div id="dashExamsContent"></div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <h2>
+            3. Avance de la Materia
+            <select id="dashSubjectFilter" style="font-size:0.82rem; padding:5px 10px;">
+              <option value="todas">Todas</option>
+              <option value="B">Bromatología</option>
+              <option value="TD">Técnica Dietética</option>
+            </select>
+          </h2>
+          <div id="dashProgressContent"></div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+          <h2>4. Repasos Espaciados</h2>
+          <div id="dashReviewsContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BROMATOLOGÍA -->
+    <section id="sec-broma" class="section">
+      <div class="page-header">
+        <div>
+          <h1>Bromatología</h1>
+          <div class="page-subtitle">Bloques B-01 a B-15 · Examen final: <span id="bromaExamLabel">05/02/2027</span> (Oral y escrito)</div>
+        </div>
+      </div>
+      <div id="bromaSummary" class="mb-3"></div>
+      <div id="bromaTopicsList"></div>
+    </section>
+
+    <!-- TÉCNICA DIETÉTICA -->
+    <section id="sec-td" class="section">
+      <div class="page-header">
+        <div>
+          <h1>Técnica Dietética</h1>
+          <div class="page-subtitle">Unidades TD-01 a TD-20 · Examen final: <span id="tdExamLabel">23/02/2027</span> (Oral y escrito)</div>
+        </div>
+      </div>
+      <div id="tdSummary" class="mb-3"></div>
+      <div id="tdTopicsList"></div>
+    </section>
+
+    <!-- CRONOGRAMA DIARIO -->
+    <section id="sec-cronograma" class="section">
+      <div class="page-header">
+        <div>
+          <h1>Cronograma Diario</h1>
+          <div class="page-subtitle">29/12/2026 – 23/02/2027 · 7 h/día martes a domingo · Lunes descanso obligatorio</div>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <button class="tab-btn active" data-calview="diaria">Vista Diaria</button>
+        <button class="tab-btn" data-calview="semanal">Vista Semanal</button>
+        <button class="tab-btn" data-calview="mensual">Vista Mensual</button>
+        <select id="schedSubjectFilter" style="margin-left:auto;">
+          <option value="todas">Todas las materias</option>
+          <option value="B">Bromatología</option>
+          <option value="TD">Técnica Dietética</option>
+        </select>
+        <select id="schedStatusFilter">
+          <option value="todos">Todos los estados</option>
+          <option value="Pendiente">Pendiente</option>
+          <option value="En progreso">En progreso</option>
+          <option value="Terminada">Terminada</option>
+          <option value="Reprogramada">Reprogramada</option>
+        </select>
+      </div>
+
+      <div id="scheduleContainer"></div>
+    </section>
+
+    <!-- SEGUIMIENTO POR TEMA -->
+    <section id="sec-temas" class="section">
+      <div class="page-header">
+        <div>
+          <h1>Seguimiento por Tema</h1>
+          <div class="page-subtitle">Autoevaluación de dominio real (0–100 %), semáforo, observaciones e historial</div>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <select id="topicSubjectFilter">
+          <option value="todas">Todas las materias</option>
+          <option value="B">Bromatología</option>
+          <option value="TD">Técnica Dietética</option>
+        </select>
+        <select id="topicTrafficFilter">
+          <option value="todos">Todos los niveles</option>
+          <option value="red">ROJO (0–49 %)</option>
+          <option value="yellow">AMARILLO (50–79 %)</option>
+          <option value="green">VERDE (80–100 %)</option>
+        </select>
+        <input type="text" id="topicSearchInput" placeholder="Buscar tema o ID..." style="flex:1; min-width:180px;">
+      </div>
+
+      <div id="allTopicsContainer"></div>
+    </section>
+
+    <!-- REPASOS PENDIENTES -->
+    <section id="sec-repasos" class="section">
+      <div class="page-header">
+        <div>
+          <h1>Repasos Pendientes</h1>
+          <div class="page-subtitle">Repetición espaciada en días hábiles (martes a domingo), sin exceder la fecha de cada examen</div>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <select id="reviewSubjectFilter">
+          <option value="todas">Todas las materias</option>
+          <option value="B">Bromatología</option>
+          <option value="TD">Técnica Dietética</option>
+        </select>
+        <span class="small muted">ROJO: +1 día hábil · AMARILLO: +2–3 días hábiles · VERDE: +7–14 días hábiles</span>
+      </div>
+
+      <div id="reviewsContainer"></div>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+    <section id="sec-estadisticas" class="section">
+      <div class="page-header">
+        <div>
+          <h1>Estadísticas</h1>
+          <div class="page-subtitle">Avance del cronograma vs. dominio real autoevaluado</div>
+        </div>
+      </div>
+      <div id="statsContainer"></div>
+    </section>
+
+    <!-- RESPALDO Y AJUSTES -->
+    <section id="sec-ajustes" class="section">
+      <div class="page-header">
+        <div>
+          <h1>Respaldo y Ajustes</h1>
+          <div class="page-subtitle">Fecha de referencia, fechas de examen y copias de seguridad locales en JSON</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <h2>Fecha de referencia</h2>
+          <p class="small muted mb-2">Al abrir la página se utiliza siempre la fecha real de tu dispositivo. Podés cambiarla temporalmente solo para probar el cronograma.</p>
+          <div class="btn-group" style="align-items:center;">
+            <input type="date" id="refDateInput">
+            <button class="btn btn-sm" id="applyRefDateBtn">Aplicar fecha</button>
+            <button class="btn btn-outline btn-sm" id="resetRefDateBtn">Usar la fecha real de hoy</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Fechas de Examen</h2>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <label class="small"><strong>Bromatología</strong> (Oral y escrito)
+              <input type="date" id="examDateBInput" style="width:100%; margin-top:4px;">
+            </label>
+            <label class="small"><strong>Técnica Dietética</strong> (Oral y escrito)
+              <input type="date" id="examDateTDInput" style="width:100%; margin-top:4px;">
+            </label>
+            <div>
+              <button class="btn btn-sm" id="saveExamDatesBtn">Guardar fechas y recalcular repasos</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Copia de seguridad (.json)</h2>
+          <p class="small muted mb-3">Exportá todo tu progreso, observaciones e historial en un archivo descargable, o importalo en otro dispositivo.</p>
+          <div class="btn-group">
+            <button class="btn" id="exportJsonBtn">⬇ Exportar respaldo .json</button>
+            <label class="btn btn-soft" style="cursor:pointer;">
+              ⬆ Importar .json
+              <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;">
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Reiniciar progreso</h2>
+          <p class="small muted mb-3">Esta acción borra todos los porcentajes, repasos, observaciones y estados guardados en este navegador.</p>
+          <button class="btn btn-danger" id="resetAllBtn">Reiniciar todo el progreso</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de confirmación -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal">
+      <h3 id="modalTitle">Confirmar acción</h3>
+      <p id="modalMessage">¿Estás segura?</p>
+      <div class="btn-group" style="justify-content:flex-end;">
+        <button class="btn btn-outline" id="modalCancelBtn">Cancelar</button>
+        <button class="btn btn-danger" id="modalConfirmBtn">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'plan_estudio_nutricion_v1';
+
+      // ---------- Utilidades seguras de fechas (YYYY-MM-DD local) ----------
+      function getRealTodayStr() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function parseDate(str) {
+        if (!str || typeof str !== 'string') return null;
+        const parts = str.split('-');
+        if (parts.length !== 3) return null;
+        return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 12, 0, 0);
+      }
+
+      function formatDateStr(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function formatDisplayDate(str) {
+        const p = parseDate(str);
+        if (!p) return '—';
+        const d = String(p.getDate()).padStart(2, '0');
+        const m = String(p.getMonth() + 1).padStart(2, '0');
+        return d + '/' + m + '/' + p.getFullYear();
+      }
+
+      function dayDiff(fromStr, toStr) {
+        const a = parseDate(fromStr);
+        const b = parseDate(toStr);
+        if (!a || !b) return 0;
+        return Math.round((b.getTime() - a.getTime()) / 86400000);
+      }
+
+      function addDaysStr(str, days) {
+        const dt = parseDate(str);
+        dt.setDate(dt.getDate() + days);
+        return formatDateStr(dt);
+      }
+
+      function isMonday(str) {
+        const dt = parseDate(str);
+        return dt ? dt.getDay() === 1 : false;
+      }
+
+      function getWeekdayName(str) {
+        const names = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+        const dt = parseDate(str);
+        return dt ? names[dt.getDay()] : '';
+      }
+
+      // Suma días hábiles de estudio (martes a domingo; salta lunes) sin pasar del examen
+      function addStudyDays(fromStr, studyDays, examStr) {
+        let cur = fromStr;
+        let added = 0;
+        let safety = 0;
+        while (added < studyDays && safety < 120) {
+          cur = addDaysStr(cur, 1);
+          safety++;
+          if (!isMonday(cur)) {
+            added++;
+          }
+        }
+        if (examStr) {
+          const lastAllowed = addDaysStr(examStr, -1);
+          if (cur > lastAllowed) {
+            cur = isMonday(lastAllowed) ? addDaysStr(lastAllowed, -1) : lastAllowed;
+          }
+          if (cur < fromStr) return null;
+        }
+        return cur;
+      }
+
+      // ---------- Datos base compactos (una línea por tema) ----------
+      const INITIAL_TOPICS = [
+        { id: 'B-01', mat: 'B', nombre: 'Introducción y calidad integral/sanitaria (factores I y E)', inicio: '2026-12-29' },
+        { id: 'B-02', mat: 'B', nombre: 'Métodos de conservación', inicio: '2026-12-29' },
+        { id: 'B-03', mat: 'B', nombre: 'Rotulado y rotulado frontal', inicio: '2026-12-30' },
+        { id: 'B-04', mat: 'B', nombre: 'Legislación (CAA)', inicio: '2026-12-30' },
+        { id: 'B-05', mat: 'B', nombre: 'BPM, bromatología y nutrición aplicada, PCC', inicio: '2026-12-31' },
+        { id: 'B-06', mat: 'B', nombre: 'Huevo', inicio: '2027-01-01' },
+        { id: 'B-07', mat: 'B', nombre: 'Aditivos', inicio: '2027-01-02' },
+        { id: 'B-08', mat: 'B', nombre: 'Sistemas alimenticios, proteínas, pardeamiento enzimático y no enzimático', inicio: '2027-01-03' },
+        { id: 'B-09', mat: 'B', nombre: 'Carnes, agua, azúcares', inicio: '2027-01-05' },
+        { id: 'B-10', mat: 'B', nombre: 'Lácteos', inicio: '2027-01-06' },
+        { id: 'B-11', mat: 'B', nombre: 'Aceites', inicio: '2027-01-07' },
+        { id: 'B-12', mat: 'B', nombre: 'Envases', inicio: '2027-01-08' },
+        { id: 'B-13', mat: 'B', nombre: 'Cereales', inicio: '2027-01-09' },
+        { id: 'B-14', mat: 'B', nombre: 'Servicio de alimentos, sistemas de calidad, microbiología aplicada, desarrollo de productos', inicio: '2027-01-10' },
+        { id: 'B-15', mat: 'B', nombre: 'Vegetales, fibra, fitoquímicos; Preproducción y producción; Bebidas estimulantes y fermentadas (Libro gris, cap. 13)', inicio: '2027-01-12' },
+        { id: 'TD-01', mat: 'TD', nombre: 'Conceptos generales', inicio: '2026-12-29' },
+        { id: 'TD-02', mat: 'TD', nombre: 'Bases físico-químicas', inicio: '2026-12-30' },
+        { id: 'TD-03', mat: 'TD', nombre: 'Transferencia de calor', inicio: '2026-12-31' },
+        { id: 'TD-04', mat: 'TD', nombre: 'Agua / sistemas dispersos', inicio: '2026-12-31' },
+        { id: 'TD-05', mat: 'TD', nombre: 'Análisis sensorial', inicio: '2027-01-01' },
+        { id: 'TD-06', mat: 'TD', nombre: 'Lípidos / grasas y aceites', inicio: '2027-01-02' },
+        { id: 'TD-07', mat: 'TD', nombre: 'Lácteos', inicio: '2027-01-03' },
+        { id: 'TD-08', mat: 'TD', nombre: 'Huevos y espumas', inicio: '2027-01-05' },
+        { id: 'TD-09', mat: 'TD', nombre: 'Carnes', inicio: '2027-01-06' },
+        { id: 'TD-10', mat: 'TD', nombre: 'Cereales y pastas', inicio: '2027-01-07' },
+        { id: 'TD-11', mat: 'TD', nombre: 'Legumbres y semillas', inicio: '2027-01-08' },
+        { id: 'TD-12', mat: 'TD', nombre: 'Almidones', inicio: '2027-01-09' },
+        { id: 'TD-13', mat: 'TD', nombre: 'Harinas / panificación', inicio: '2027-01-10' },
+        { id: 'TD-14', mat: 'TD', nombre: 'Repostería / amasados', inicio: '2027-01-12' },
+        { id: 'TD-15', mat: 'TD', nombre: 'Vegetales', inicio: '2027-01-13' },
+        { id: 'TD-16', mat: 'TD', nombre: 'Frutas', inicio: '2027-01-14' },
+        { id: 'TD-17', mat: 'TD', nombre: 'Azúcares / carbohidratos', inicio: '2027-01-15' },
+        { id: 'TD-18', mat: 'TD', nombre: 'Proteínas', inicio: '2027-01-15' },
+        { id: 'TD-19', mat: 'TD', nombre: 'Infusiones', inicio: '2027-01-16' },
+        { id: 'TD-20', mat: 'TD', nombre: 'Condimentos', inicio: '2027-01-16' }
+      ];
+
+      const ALL_B = INITIAL_TOPICS.filter(t => t.mat === 'B').map(t => t.id);
+      const ALL_TD = INITIAL_TOPICS.filter(t => t.mat === 'TD').map(t => t.id);
+
+      function buildInitialSchedule() {
+        const list = [
+          { fecha: '2026-12-29', tipo: 'Estudio inicial', temaIds: ['B-01', 'B-02', 'TD-01'], metodo: 'Lectura analítica + esquema sin mirar + 3 preguntas abiertas', horas: 7 },
+          { fecha: '2026-12-30', tipo: 'Estudio inicial', temaIds: ['B-03', 'B-04', 'TD-02'], metodo: 'Mapa de normas/procesos + repaso B-01, TD-01', horas: 7 },
+          { fecha: '2026-12-31', tipo: 'Estudio inicial', temaIds: ['B-05', 'TD-03', 'TD-04'], metodo: 'Explicación en voz alta + repaso B-02, TD-02', horas: 7 },
+          { fecha: '2027-01-01', tipo: 'Estudio inicial (festivo)', festivo: 'Año Nuevo', temaIds: ['B-06', 'TD-05'], metodo: 'Cuadro comparativo + repaso B-03, TD-01, TD-03', horas: 7 },
+          { fecha: '2027-01-02', tipo: 'Estudio inicial', temaIds: ['B-07', 'TD-06'], metodo: 'Flujograma de procesos + repaso B-04, TD-04', horas: 7 },
+          { fecha: '2027-01-03', tipo: 'Estudio inicial', temaIds: ['B-08', 'TD-07'], metodo: 'Resolución de casos + repaso B-05, TD-02, TD-05', horas: 7 },
+          { fecha: '2027-01-04', tipo: 'Descanso obligatorio', descanso: true, temaIds: [], metodo: 'Descanso total', horas: 0 },
+          { fecha: '2027-01-05', tipo: 'Estudio inicial', temaIds: ['B-09', 'TD-08'], metodo: 'Diagrama de cambios térmicos + repaso B-06, TD-06', horas: 7 },
+          { fecha: '2027-01-06', tipo: 'Estudio inicial', temaIds: ['B-10', 'TD-09'], metodo: 'Síntesis de matrices + repaso B-07, TD-03, TD-07', horas: 7 },
+          { fecha: '2027-01-07', tipo: 'Estudio inicial', temaIds: ['B-11', 'TD-10'], metodo: 'Cuadro de reacciones + repaso B-08, TD-08', horas: 7 },
+          { fecha: '2027-01-08', tipo: 'Estudio inicial', temaIds: ['B-12', 'TD-11'], metodo: 'Preguntas de desarrollo + repaso B-09, TD-09', horas: 7 },
+          { fecha: '2027-01-09', tipo: 'Estudio inicial', temaIds: ['B-13', 'TD-12'], metodo: 'Esquema de etapas + repaso B-10, TD-10', horas: 7 },
+          { fecha: '2027-01-10', tipo: 'Estudio inicial', temaIds: ['B-14', 'TD-13'], metodo: 'Formulación de sistemas + repaso B-11, TD-11', horas: 7 },
+          { fecha: '2027-01-11', tipo: 'Descanso obligatorio', descanso: true, temaIds: [], metodo: 'Descanso total', horas: 0 },
+          { fecha: '2027-01-12', tipo: 'Estudio inicial', temaIds: ['B-15', 'TD-14'], metodo: 'Cierre de temario + repaso B-12, TD-12', horas: 7 },
+          { fecha: '2027-01-13', tipo: 'Repaso integrador', temaIds: ['B-01', 'B-02', 'B-03', 'B-04', 'B-05', 'B-06', 'B-07', 'TD-15'], metodo: 'Simulacro oral/escrito breve + repaso B-13, TD-13', horas: 7 },
+          { fecha: '2027-01-14', tipo: 'Repaso integrador', temaIds: ['B-08', 'B-09', 'B-10', 'B-11', 'B-12', 'B-13', 'B-14', 'B-15', 'TD-16'], metodo: 'Defensa oral sin apuntes + repaso B-14, TD-14', horas: 7 },
+          { fecha: '2027-01-15', tipo: 'Estudio inicial', temaIds: ['TD-17', 'TD-18'], metodo: 'Cuadro de propiedades + repaso B-01..B-05, TD-15', horas: 7 },
+          { fecha: '2027-01-16', tipo: 'Estudio inicial', temaIds: ['TD-19', 'TD-20'], metodo: 'Cierre de unidades TD + repaso B-06..B-10, TD-16', horas: 7 },
+          { fecha: '2027-01-17', tipo: 'Repaso integrador', temaIds: ALL_B.slice(), metodo: 'Corrección de errores + repaso TD-17, TD-18', horas: 7 },
+          { fecha: '2027-01-18', tipo: 'Descanso obligatorio', descanso: true, temaIds: [], metodo: 'Descanso total', horas: 0 }
+        ];
+
+        // 2027-01-19 a 2027-01-24
+        for (let d = 19; d <= 24; d++) {
+          list.push({
+            fecha: '2027-01-' + String(d).padStart(2, '0'),
+            tipo: 'Repaso integrador / Simulacro',
+            titulo: 'Bromatología (65%) + Técnica Dietética (35%)',
+            temaIds: ALL_B.concat(ALL_TD),
+            metodo: 'Exámenes escritos cronometrados + corrección activa',
+            horas: 7
+          });
+        }
+
+        list.push({ fecha: '2027-01-25', tipo: 'Descanso obligatorio', descanso: true, temaIds: [], metodo: 'Descanso total', horas: 0 });
+
+        // 2027-01-26 a 2027-01-31
+        for (let d = 26; d <= 31; d++) {
+          list.push({
+            fecha: '2027-01-' + String(d).padStart(2, '0'),
+            tipo: 'Repaso integrador / Simulacro',
+            titulo: 'Bromatología (70%) + Técnica Dietética (30%)',
+            temaIds: ALL_B.concat(ALL_TD.slice(0, 12)),
+            metodo: 'Oral simulado + revisión de lagunas normativas/técnicas',
+            horas: 7
+          });
+        }
+
+        list.push({ fecha: '2027-02-01', tipo: 'Descanso obligatorio', descanso: true, temaIds: [], metodo: 'Descanso total', horas: 0 });
+
+        // 2027-02-02 a 2027-02-04
+        for (let d = 2; d <= 4; d++) {
+          list.push({
+            fecha: '2027-02-' + String(d).padStart(2, '0'),
+            tipo: 'Simulacro / Cierre final',
+            titulo: 'Bromatología B-01..B-15 (cierre)',
+            temaIds: ALL_B.slice(),
+            metodo: 'Simulacro integral final + repaso relámpago de errores',
+            horas: 7
+          });
+        }
+
+        list.push({
+          fecha: '2027-02-05',
+          tipo: 'Examen',
+          examen: true,
+          titulo: 'Examen Final Bromatología (oral y escrito)',
+          temaIds: ALL_B.slice(),
+          metodo: 'Rendición presencial (oral y escrito)',
+          horas: 0
+        });
+
+        // 2027-02-06 a 2027-02-07
+        for (let d = 6; d <= 7; d++) {
+          list.push({
+            fecha: '2027-02-' + String(d).padStart(2, '0'),
+            tipo: 'Repaso integrador',
+            titulo: 'Técnica Dietética TD-01..TD-10',
+            temaIds: ALL_TD.slice(0, 10),
+            metodo: 'Recuperación activa + tablas de métodos/cocción',
+            horas: 7
+          });
+        }
+
+        list.push({ fecha: '2027-02-08', tipo: 'Descanso obligatorio', descanso: true, temaIds: [], metodo: 'Descanso total', horas: 0 });
+
+        // 2027-02-09 a 2027-02-14
+        for (let d = 9; d <= 14; d++) {
+          list.push({
+            fecha: '2027-02-' + String(d).padStart(2, '0'),
+            tipo: 'Repaso integrador',
+            titulo: 'Técnica Dietética TD-11..TD-20',
+            temaIds: ALL_TD.slice(10),
+            metodo: 'Integración de sistemas alimentarios + casos',
+            horas: 7
+          });
+        }
+
+        list.push({ fecha: '2027-02-15', tipo: 'Descanso obligatorio', descanso: true, temaIds: [], metodo: 'Descanso total', horas: 0 });
+
+        // 2027-02-16 a 2027-02-20
+        for (let d = 16; d <= 20; d++) {
+          list.push({
+            fecha: '2027-02-' + String(d).padStart(2, '0'),
+            tipo: 'Simulacro',
+            titulo: 'Técnica Dietética TD-01..TD-20',
+            temaIds: ALL_TD.slice(),
+            metodo: '2 simulacros escritos + 2 orales con defensa',
+            horas: 7
+          });
+        }
+
+        list.push({
+          fecha: '2027-02-21',
+          tipo: 'Repaso integrador',
+          titulo: 'Técnica Dietética focos ROJO/AMARILLO',
+          temaIds: ALL_TD.slice(),
+          metodo: 'Cierre de errores y definiciones clave',
+          horas: 7
+        });
+
+        list.push({ fecha: '2027-02-22', tipo: 'Descanso obligatorio previo al examen', descanso: true, temaIds: [], metodo: 'Descanso estratégico previo al examen', horas: 0 });
+
+        list.push({
+          fecha: '2027-02-23',
+          tipo: 'Examen',
+          examen: true,
+          titulo: 'Examen Final Técnica Dietética (oral y escrito)',
+          temaIds: ALL_TD.slice(),
+          metodo: 'Rendición presencial (oral y escrito)',
+          horas: 0
+        });
+
+        return list.map((item, idx) => ({
+          id: 'J-' + String(idx + 1).padStart(2, '0'),
+          fecha: item.fecha,
+          fechaOriginal: item.fecha,
+          tipo: item.tipo,
+          titulo: item.titulo || '',
+          festivo: item.festivo || '',
+          descanso: Boolean(item.descanso),
+          examen: Boolean(item.examen),
+          temaIds: item.temaIds || [],
+          metodo: item.metodo || '',
+          horas: item.horas || 0,
+          estado: item.descanso || item.examen ? 'N/A' : 'Pendiente'
+        }));
+      }
+
+      function createFreshState() {
+        const topics = {};
+        INITIAL_TOPICS.forEach(t => {
+          topics[t.id] = {
+            id: t.id,
+            mat: t.mat,
+            nombre: t.nombre,
+            inicio: t.inicio,
+            dominio: 0,
+            estado: 'pendiente',
+            ultimoEstudio: '',
+            proximoRepaso: '',
+            repasosCount: 0,
+            observaciones: '',
+            historial: []
+          };
+        });
+        return {
+          exams: {
+            B: '2027-02-05',
+            TD: '2027-02-23'
+          },
+          topics: topics,
+          schedule: buildInitialSchedule()
+        };
+      }
+
+      // ---------- Estado global y persistencia ----------
+      let state = loadState();
+      // La fecha actual siempre inicia con la fecha real del dispositivo al abrir
+      let currentRefDate = getRealTodayStr();
+      let currentCalView = 'diaria';
+      let openAccordions = new Set();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createFreshState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.topics || !parsed.schedule) return createFreshState();
+          return parsed;
+        } catch (e) {
+          return createFreshState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('No se pudo guardar localmente.');
+        }
+      }
+
+      function getTraffic(dom) {
+        if (dom >= 80) return { key: 'green', label: 'VERDE', cls: 'badge-green', color: 'var(--green)' };
+        if (dom >= 50) return { key: 'yellow', label: 'AMARILLO', cls: 'badge-yellow', color: 'var(--yellow)' };
+        return { key: 'red', label: 'ROJO', cls: 'badge-red', color: 'var(--red)' };
+      }
+
+      function computeNextReviewDate(topic, baseDateStr) {
+        const examStr = state.exams[topic.mat];
+        const base = baseDateStr || topic.ultimoEstudio || topic.inicio;
+        if (!base) return '';
+        let days = 1;
+        if (topic.dominio >= 80) days = 10;
+        else if (topic.dominio >= 50) days = 3;
+        else days = 1;
+        const next = addStudyDays(base, days, examStr);
+        return next || '';
+      }
+
+      function recalcAllReviews(onlyFuture) {
+        Object.values(state.topics).forEach(t => {
+          const base = t.ultimoEstudio || t.inicio;
+          if (!onlyFuture || (t.proximoRepaso && t.proximoRepaso >= currentRefDate) || !t.proximoRepaso) {
+            t.proximoRepaso = computeNextReviewDate(t, base);
+          }
+        });
+      }
+
+      // ---------- Toast & Modal ----------
+      function showToast(msg) {
+        const box = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 220);
+        }, 2800);
+      }
+
+      let modalCallback = null;
+      function openConfirm(title, msg, onConfirm) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalMessage').textContent = msg;
+        modalCallback = onConfirm;
+        document.getElementById('confirmModal').classList.add('open');
+      }
+
+      document.getElementById('modalCancelBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.remove('open');
+        modalCallback = null;
+      });
+      document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.remove('open');
+        if (typeof modalCallback === 'function') modalCallback();
+        modalCallback = null;
+      });
+
+      // ---------- Navegación ----------
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const sections = document.querySelectorAll('.section');
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+
+      function navigateTo(secId) {
+        navBtns.forEach(b => b.classList.toggle('active', b.dataset.section === secId));
+        sections.forEach(s => s.classList.toggle('active', s.id === 'sec-' + secId));
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+        renderAll();
+      }
+
+      navBtns.forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.section));
+      });
+
+      document.getElementById('menuToggle').addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('open');
+      });
+      overlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('open');
+      });
+
+      // ---------- Cálculos de progreso ----------
+      function getStats(subjectFilter) {
+        const topics = Object.values(state.topics).filter(t => subjectFilter === 'todas' || t.mat === subjectFilter);
+        const totalTopics = topics.length || 1;
+        const avgDomain = Math.round(topics.reduce((s, t) => s + t.dominio, 0) / totalTopics);
+        const notMastered = topics.filter(t => t.dominio < 80).length;
+        const red = topics.filter(t => t.dominio < 50).length;
+        const yellow = topics.filter(t => t.dominio >= 50 && t.dominio < 80).length;
+        const green = topics.filter(t => t.dominio >= 80).length;
+
+        const studyDays = state.schedule.filter(j => {
+          if (j.descanso || j.examen) return false;
+          if (subjectFilter === 'todas') return true;
+          return j.temaIds.some(id => state.topics[id] && state.topics[id].mat === subjectFilter);
+        });
+        const doneDays = studyDays.filter(j => j.estado === 'Terminada').length;
+        const schedPct = studyDays.length ? Math.round((doneDays / studyDays.length) * 100) : 0;
+
+        const totalReviewsDone = topics.reduce((s, t) => s + (t.repasosCount || 0), 0);
+        const overdue = topics.filter(t => t.proximoRepaso && t.proximoRepaso < currentRefDate && t.proximoRepaso < state.exams[t.mat]).length;
+        const dueToday = topics.filter(t => t.proximoRepaso && t.proximoRepaso === currentRefDate).length;
+        const upcoming = topics.filter(t => t.proximoRepaso && t.proximoRepaso > currentRefDate && t.proximoRepaso < state.exams[t.mat]).length;
+
+        return { totalTopics, avgDomain, notMastered, red, yellow, green, schedPct, doneDays, totalDays: studyDays.length, totalReviewsDone, overdue, dueToday, upcoming };
+      }
+
+      // ---------- Render: Panel Principal ----------
+      function renderPanel() {
+        document.getElementById('panelDateSubtitle').textContent =
+          getWeekdayName(currentRefDate) + ' ' + formatDisplayDate(currentRefDate) +
+          (currentRefDate !== getRealTodayStr() ? ' (fecha de prueba)' : '');
+
+        // Card 1: Mi objetivo de hoy
+        const todayItems = state.schedule.filter(j => j.fecha === currentRefDate);
+        const reviewsToday = Object.values(state.topics).filter(t => t.proximoRepaso === currentRefDate);
+        let c1 = '<div class="small muted mb-2"><strong>Fecha actual:</strong> ' + formatDisplayDate(currentRefDate) + '</div>';
+        if (todayItems.length === 0) {
+          c1 += '<p>No hay estudio inicial programado para esta fecha.</p>';
+        } else {
+          todayItems.forEach(j => {
+            if (j.descanso) {
+              c1 += '<div class="rest-line"><span>🛌 ' + j.tipo + '</span><span>0 h</span></div>';
+            } else if (j.examen) {
+              c1 += '<div class="badge badge-accent-2 mb-2">🎯 ' + (j.titulo || j.tipo) + '</div>';
+            } else {
+              const titleText = j.titulo || j.temaIds.join(', ');
+              c1 += '<p><strong>' + j.tipo + ':</strong> ' + titleText + ' (' + j.horas + ' h)</p>';
+              c1 += '<p class="small muted mt-2"><strong>Recuperación activa:</strong> ' + j.metodo + '</p>';
+            }
+          });
+        }
+        c1 += '<div class="mt-3 small"><strong>Repasos de hoy:</strong> ' +
+          (reviewsToday.length ? reviewsToday.map(t => t.id).join(', ') : 'Sin repasos venciendo hoy') + '</div>';
+        document.getElementById('dashTodayContent').innerHTML = c1;
+
+        // Card 2: Fechas de Examen
+        const exams = [
+          { label: 'Bromatología', date: state.exams.B, mod: 'Oral y escrito', total: 38 },
+          { label: 'Técnica Dietética', date: state.exams.TD, mod: 'Oral y escrito', total: 56 }
+        ];
+        let c2 = '';
+        exams.forEach(ex => {
+          const left = dayDiff(currentRefDate, ex.date);
+          const proxPct = Math.max(0, Math.min(100, Math.round(((ex.total - Math.max(0, left)) / ex.total) * 100)));
+          c2 += '<div style="margin-bottom:14px;">' +
+            '<div class="progress-row"><span><strong>' + ex.label + '</strong> · ' + formatDisplayDate(ex.date) + '</span>' +
+            '<span class="badge badge-accent">' + (left >= 0 ? 'Faltan ' + left + ' días' : 'Finalizado') + '</span></div>' +
+            '<div class="small muted mb-2">Modalidad: ' + ex.mod + '</div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + proxPct + '%; background:var(--btn);"></div></div>' +
+            '</div>';
+        });
+        document.getElementById('dashExamsContent').innerHTML = c2;
+
+        // Card 3: Avance de la Materia (fila exacta requerida)
+        const subj = document.getElementById('dashSubjectFilter').value;
+        const st = getStats(subj);
+        const tr = getTraffic(st.avgDomain);
+        const c3 =
+          '<div class="progress-row"><span>Cronograma completado</span><span>' + st.schedPct + '% (' + st.doneDays + '/' + st.totalDays + ')</span></div>' +
+          '<div class="progress-track"><div class="progress-fill" style="width:' + st.schedPct + '%; background:var(--btn);"></div></div>' +
+          '<div class="progress-row"><span>Dominio real autoevaluado</span><span>' + st.avgDomain + '% (' + tr.label + ')</span></div>' +
+          '<div class="progress-track"><div class="progress-fill" style="width:' + st.avgDomain + '%; background:' + tr.color + ';"></div></div>' +
+          '<div class="small muted">Temas aún no dominados (&lt;80 %): <strong>' + st.notMastered + '</strong> de ' + st.totalTopics + '</div>';
+        document.getElementById('dashProgressContent').innerHTML = c3;
+
+        // Card 4: Repasos Espaciados
+        const c4 =
+          '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; text-align:center;">' +
+            '<div style="background:var(--red-bg); padding:12px; border-radius:12px;"><div style="font-size:1.5rem; font-weight:700; color:var(--red);">' + st.overdue + '</div><div class="small">Atrasados</div></div>' +
+            '<div style="background:var(--yellow-bg); padding:12px; border-radius:12px;"><div style="font-size:1.5rem; font-weight:700; color:#9E6814;">' + st.dueToday + '</div><div class="small">Hoy</div></div>' +
+            '<div style="background:var(--green-bg); padding:12px; border-radius:12px;"><div style="font-size:1.5rem; font-weight:700; color:#2D7A47;">' + st.upcoming + '</div><div class="small">Próximos</div></div>' +
+          '</div>' +
+          '<button class="btn" id="goReviewsBtn">Ir a Repasos Pendientes →</button>';
+        document.getElementById('dashReviewsContent').innerHTML = c4;
+        document.getElementById('goReviewsBtn').addEventListener('click', () => navigateTo('repasos'));
+      }
+
+      // ---------- Render: Tarjeta de Tema (sin perder foco al editar) ----------
+      function buildTopicCardHtml(t) {
+        const tr = getTraffic(t.dominio);
+        const histHtml = t.historial.length
+          ? '<ul class="history-list">' + t.historial.slice(-4).reverse().map(h => '<li>' + formatDisplayDate(h.fecha) + ' · ' + h.texto + '</li>').join('') + '</ul>'
+          : '<div class="small muted mt-2">Sin registros de historial aún.</div>';
+        return (
+          '<div class="topic-card" data-topic-id="' + t.id + '">' +
+            '<div class="topic-top">' +
+              '<div>' +
+                '<span class="badge badge-muted" style="margin-right:6px;">' + t.id + '</span>' +
+                '<strong>' + t.nombre + '</strong>' +
+              '</div>' +
+              '<span class="badge ' + tr.cls + '" id="badge-' + t.id + '">' + t.dominio + '% (' + tr.label + ')</span>' +
+            '</div>' +
+            '<input type="range" min="0" max="100" value="' + t.dominio + '" data-range-id="' + t.id + '">' +
+            '<div class="topic-meta-grid">' +
+              '<span>📅 Inicio: <strong>' + formatDisplayDate(t.inicio) + '</strong></span>' +
+              '<span>🕒 Último estudio: <strong>' + (t.ultimoEstudio ? formatDisplayDate(t.ultimoEstudio) : 'Pendiente') + '</strong></span>' +
+              '<span>🔁 Próximo repaso: <strong>' + (t.proximoRepaso ? formatDisplayDate(t.proximoRepaso) : 'Sin programar') + '</strong></span>' +
+              '<span>✅ Repasos hechos: <strong>' + (t.repasosCount || 0) + '</strong></span>' +
+            '</div>' +
+            '<label class="small muted">Observaciones / errores frecuentes</label>' +
+            '<textarea data-obs-id="' + t.id + '" placeholder="Anotá dudas, errores de simulacro o definiciones clave...">' + (t.observaciones || '') + '</textarea>' +
+            histHtml +
+          '</div>'
+        );
+      }
+
+      function bindTopicEvents(container) {
+        container.querySelectorAll('input[type="range"][data-range-id]').forEach(slider => {
+          slider.addEventListener('input', function () {
+            const id = this.dataset.rangeId;
+            const val = Number(this.value);
+            const t = state.topics[id];
+            t.dominio = val;
+            const tr = getTraffic(val);
+            const badge = container.querySelector('#badge-' + id) || document.getElementById('badge-' + id);
+            if (badge) {
+              badge.className = 'badge ' + tr.cls;
+              badge.textContent = val + '% (' + tr.label + ')';
+            }
+          });
+          slider.addEventListener('change', function () {
+            const id = this.dataset.rangeId;
+            const t = state.topics[id];
+            t.dominio = Number(this.value);
+            t.estado = t.dominio >= 80 ? 'dominado' : (t.dominio > 0 ? 'en progreso' : 'pendiente');
+            t.proximoRepaso = computeNextReviewDate(t, t.ultimoEstudio || currentRefDate);
+            t.historial.push({ fecha: currentRefDate, texto: 'Autoevaluación ajustada a ' + t.dominio + '%' });
+            saveState();
+            renderPanel();
+            showToast(id + ' actualizado a ' + t.dominio + '%');
+          });
+        });
+
+        container.querySelectorAll('textarea[data-obs-id]').forEach(area => {
+          area.addEventListener('input', function () {
+            const id = this.dataset.obsId;
+            state.topics[id].observaciones = this.value;
+            saveState();
+          });
+        });
+      }
+
+      function renderSubjectSection(mat, summaryId, listId, examLabelId) {
+        document.getElementById(examLabelId).textContent = formatDisplayDate(state.exams[mat]);
+        const st = getStats(mat);
+        const tr = getTraffic(st.avgDomain);
+        document.getElementById(summaryId).innerHTML =
+          '<div class="card">' +
+            '<div class="progress-row"><span>Cronograma completado</span><span>' + st.schedPct + '%</span></div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + st.schedPct + '%; background:var(--btn);"></div></div>' +
+            '<div class="progress-row"><span>Dominio real autoevaluado</span><span>' + st.avgDomain + '% (' + tr.label + ')</span></div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + st.avgDomain + '%; background:' + tr.color + ';"></div></div>' +
+          '</div>';
+        const topics = Object.values(state.topics).filter(t => t.mat === mat);
+        const listEl = document.getElementById(listId);
+        listEl.innerHTML = topics.map(buildTopicCardHtml).join('');
+        bindTopicEvents(listEl);
+      }
+
+      function renderAllTopics() {
+        const subj = document.getElementById('topicSubjectFilter').value;
+        const traf = document.getElementById('topicTrafficFilter').value;
+        const q = (document.getElementById('topicSearchInput').value || '').toLowerCase().trim();
+        const filtered = Object.values(state.topics).filter(t => {
+          if (subj !== 'todas' && t.mat !== subj) return false;
+          if (traf !== 'todos' && getTraffic(t.dominio).key !== traf) return false;
+          if (q && !(t.id.toLowerCase().includes(q) || t.nombre.toLowerCase().includes(q))) return false;
+          return true;
+        });
+        const container = document.getElementById('allTopicsContainer');
+        container.innerHTML = filtered.length ? filtered.map(buildTopicCardHtml).join('') : '<div class="card">No hay temas que coincidan con los filtros.</div>';
+        bindTopicEvents(container);
+      }
+
+      // ---------- Render: Cronograma ----------
+      function buildDayCardHtml(j) {
+        if (j.descanso) {
+          return '<div class="rest-line"><span><strong>' + getWeekdayName(j.fecha) + ' ' + formatDisplayDate(j.fecha) + '</strong> · ' + j.tipo + '</span><span>0 h</span></div>';
+        }
+        const isOpen = openAccordions.has(j.id);
+        const temaNames = j.temaIds.map(id => {
+          const t = state.topics[id];
+          return t ? '<li><strong>' + t.id + ':</strong> ' + t.nombre + '</li>' : '<li>' + id + '</li>';
+        }).join('');
+        const title = j.titulo || (j.temaIds.length ? j.temaIds.join(', ') : j.tipo);
+        const festBadge = j.festivo ? '<span class="badge badge-yellow">' + j.festivo + '</span>' : '';
+        const examBadge = j.examen ? '<span class="badge badge-accent-2">EXAMEN FINAL</span>' : '';
+        const reproBadge = j.fecha !== j.fechaOriginal ? '<span class="badge badge-muted">Original: ' + formatDisplayDate(j.fechaOriginal) + '</span>' : '';
+
+        return (
+          '<div class="day-card ' + (j.examen ? 'exam-card ' : '') + (isOpen ? 'open' : '') + '" data-day-id="' + j.id + '">' +
+            '<div class="day-header" data-toggle-id="' + j.id + '">' +
+              '<div class="day-meta">' +
+                '<div class="day-date">' + getWeekdayName(j.fecha) + ' ' + formatDisplayDate(j.fecha) + ' · ' + j.horas + ' h ' + festBadge + examBadge + reproBadge + '</div>' +
+                '<div class="day-title">' + j.tipo + ': ' + title + '</div>' +
+              '</div>' +
+              '<div class="day-actions" onclick="event.stopPropagation();">' +
+                (!j.examen ? (
+                  '<select data-status-id="' + j.id + '">' +
+                    '<option value="Pendiente"' + (j.estado === 'Pendiente' ? ' selected' : '') + '>Pendiente</option>' +
+                    '<option value="En progreso"' + (j.estado === 'En progreso' ? ' selected' : '') + '>En progreso</option>' +
+                    '<option value="Terminada"' + (j.estado === 'Terminada' ? ' selected' : '') + '>Terminada</option>' +
+                    '<option value="Reprogramada"' + (j.estado === 'Reprogramada' ? ' selected' : '') + '>Reprogramada</option>' +
+                  '</select>'
+                ) : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="day-body">' +
+              '<div class="detail-grid">' +
+                '<div class="detail-block"><h4>Temas / Subtemas</h4><ul class="subtopic-list">' + temaNames + '</ul></div>' +
+                '<div class="detail-block"><h4>Método y recuperación activa</h4><p class="small">' + j.metodo + '</p>' +
+                  (!j.examen ? (
+                    '<div class="mt-3"><h4 style="margin-bottom:4px;">Reprogramar fecha</h4>' +
+                    '<div class="btn-group"><input type="date" value="' + j.fecha + '" data-repro-input="' + j.id + '" style="padding:5px 8px; font-size:0.82rem;">' +
+                    '<button class="btn btn-sm btn-soft" data-repro-btn="' + j.id + '">Mover</button></div></div>'
+                  ) : '') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderSchedule() {
+        const subj = document.getElementById('schedSubjectFilter').value;
+        const status = document.getElementById('schedStatusFilter').value;
+        const items = state.schedule.filter(j => {
+          if (subj !== 'todas' && !j.descanso) {
+            const hasSubj = j.temaIds.some(id => state.topics[id] && state.topics[id].mat === subj);
+            if (!hasSubj) return false;
+          }
+          if (status !== 'todos' && !j.descanso && !j.examen && j.estado !== status) return false;
+          return true;
+        }).sort((a, b) => a.fecha.localeCompare(b.fecha));
+
+        const container = document.getElementById('scheduleContainer');
+        if (currentCalView === 'diaria') {
+          container.innerHTML = '<div class="schedule-list">' + items.map(buildDayCardHtml).join('') + '</div>';
+        } else if (currentCalView === 'semanal') {
+          const weeks = {};
+          items.forEach(j => {
+            const d = parseDate(j.fecha);
+            const day = d.getDay(); // 0=Dom, 1=Lun
+            const diffToMon = day === 0 ? -6 : 1 - day;
+            const mon = new Date(d);
+            mon.setDate(d.getDate() + diffToMon);
+            const key = formatDateStr(mon);
+            if (!weeks[key]) weeks[key] = [];
+            weeks[key].push(j);
+          });
+          container.innerHTML = Object.keys(weeks).sort().map(wk => {
+            const sun = addDaysStr(wk, 6);
+            return '<div class="mb-3"><h3 style="margin:18px 0 10px; font-size:1.1rem;">Semana ' + formatDisplayDate(wk) + ' – ' + formatDisplayDate(sun) + '</h3>' +
+              '<div class="schedule-list">' + weeks[wk].map(buildDayCardHtml).join('') + '</div></div>';
+          }).join('');
+        } else {
+          // Mensual
+          const months = ['2026-12', '2027-01', '2027-02'];
+          const mNames = { '2026-12': 'Diciembre 2026', '2027-01': 'Enero 2027', '2027-02': 'Febrero 2027' };
+          container.innerHTML = months.map(ym => {
+            const parts = ym.split('-');
+            const y = Number(parts[0]), m = Number(parts[1]) - 1;
+            const first = new Date(y, m, 1, 12, 0, 0);
+            const daysInMonth = new Date(y, m + 1, 0).getDate();
+            const startOffset = first.getDay() === 0 ? 6 : first.getDay() - 1;
+            let cells = '';
+            for (let i = 0; i < startOffset; i++) cells += '<div class="cal-cell empty"></div>';
+            for (let day = 1; day <= daysInMonth; day++) {
+              const fStr = ym + '-' + String(day).padStart(2, '0');
+              const jList = state.schedule.filter(x => x.fecha === fStr);
+              const isRest = jList.some(x => x.descanso);
+              const isExam = jList.some(x => x.examen);
+              const isDone = jList.length > 0 && jList.every(x => x.estado === 'Terminada');
+              const cls = 'cal-cell' + (isRest ? ' rest' : '') + (isExam ? ' exam' : '') + (isDone ? ' done' : '') + (fStr === currentRefDate ? ' today' : '');
+              const label = isExam ? 'EXAMEN' : (isRest ? 'Descanso' : (jList.length ? jList[0].temaIds.slice(0, 2).join(', ') : ''));
+              cells += '<div class="' + cls + '"><strong>' + day + '</strong><span>' + label + '</span></div>';
+            }
+            return '<div class="card mb-3"><h3 class="mb-2">' + mNames[ym] + '</h3>' +
+              '<div class="month-grid">' +
+                ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(w => '<div class="month-weekday">' + w + '</div>').join('') +
+                cells +
+              '</div></div>';
+          }).join('');
+        }
+
+        // Bind schedule events
+        container.querySelectorAll('[data-toggle-id]').forEach(el => {
+          el.addEventListener('click', () => {
+            const id = el.dataset.toggleId;
+            const card = el.closest('.day-card');
+            if (openAccordions.has(id)) {
+              openAccordions.delete(id);
+              card.classList.remove('open');
+            } else {
+              openAccordions.add(id);
+              card.classList.add('open');
+            }
+          });
+        });
+
+        container.querySelectorAll('select[data-status-id]').forEach(sel => {
+          sel.addEventListener('change', function () {
+            const j = state.schedule.find(x => x.id === this.dataset.statusId);
+            if (!j) return;
+            j.estado = this.value;
+            if (j.estado === 'Terminada') {
+              j.temaIds.forEach(tid => {
+                const t = state.topics[tid];
+                if (t) {
+                  t.ultimoEstudio = j.fecha;
+                  t.proximoRepaso = computeNextReviewDate(t, j.fecha);
+                  t.historial.push({ fecha: j.fecha, texto: 'Jornada completada (' + j.tipo + ')' });
+                }
+              });
+              showToast('Jornada terminada. Historial y repasos actualizados.');
+            }
+            saveState();
+            renderPanel();
+          });
+        });
+
+        container.querySelectorAll('button[data-repro-btn]').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const id = this.dataset.reproBtn;
+            const inp = container.querySelector('input[data-repro-input="' + id + '"]');
+            const j = state.schedule.find(x => x.id === id);
+            if (j && inp && inp.value) {
+              j.fecha = inp.value;
+              j.estado = 'Reprogramada';
+              saveState();
+              renderSchedule();
+              renderPanel();
+              showToast('Jornada reprogramada al ' + formatDisplayDate(inp.value));
+            }
+          });
+        });
+      }
+
+      // ---------- Render: Repasos Pendientes ----------
+      function renderReviews() {
+        const subj = document.getElementById('reviewSubjectFilter').value;
+        const topics = Object.values(state.topics).filter(t => {
+          if (subj !== 'todas' && t.mat !== subj) return false;
+          return t.proximoRepaso && t.proximoRepaso < state.exams[t.mat];
+        });
+
+        const overdue = topics.filter(t => t.proximoRepaso < currentRefDate).sort((a, b) => a.proximoRepaso.localeCompare(b.proximoRepaso));
+        const today = topics.filter(t => t.proximoRepaso === currentRefDate);
+        const upcoming = topics.filter(t => t.proximoRepaso > currentRefDate).sort((a, b) => a.proximoRepaso.localeCompare(b.proximoRepaso));
+
+        function groupHtml(title, arr, emptyMsg) {
+          if (!arr.length) return '<div class="card mb-3"><h3>' + title + '</h3><p class="small muted mt-2">' + emptyMsg + '</p></div>';
+          return '<div class="card mb-3"><h3 class="mb-3">' + title + ' (' + arr.length + ')</h3>' +
+            arr.map(t => {
+              const tr = getTraffic(t.dominio);
+              return '<div style="border-top:1px solid rgba(31,58,77,0.08); padding:12px 0; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">' +
+                '<div>' +
+                  '<span class="badge ' + tr.cls + '" style="margin-right:6px;">' + t.dominio + '% (' + tr.label + ')</span>' +
+                  '<strong>' + t.id + ' · ' + t.nombre + '</strong>' +
+                  '<div class="small muted mt-2">Programado: ' + formatDisplayDate(t.proximoRepaso) + ' · Repasos realizados: ' + (t.repasosCount || 0) + '</div>' +
+                '</div>' +
+                '<div class="btn-group">' +
+                  '<button class="btn btn-sm" style="background:var(--green);" data-rev-id="' + t.id + '" data-rev-res="ok">Satisfactorio (+15%)</button>' +
+                  '<button class="btn btn-sm" style="background:var(--yellow); color:#1F3A4D;" data-rev-id="' + t.id + '" data-rev-res="partial">Parcial (+5%)</button>' +
+                  '<button class="btn btn-sm" style="background:var(--red);" data-rev-id="' + t.id + '" data-rev-res="bad">Insatisfactorio (-10%)</button>' +
+                '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+        }
+
+        const container = document.getElementById('reviewsContainer');
+        container.innerHTML =
+          groupHtml('Atrasados', overdue, '¡Excelente! No tenés repasos atrasados.') +
+          groupHtml('Para hoy (' + formatDisplayDate(currentRefDate) + ')', today, 'No tenés repasos pendientes para hoy.') +
+          groupHtml('Próximos', upcoming, 'No hay próximos repasos programados.');
+
+        container.querySelectorAll('button[data-rev-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const t = state.topics[btn.dataset.revId];
+            const res = btn.dataset.revRes;
+            if (res === 'ok') { t.dominio = Math.min(100, t.dominio + 15); }
+            else if (res === 'partial') { t.dominio = Math.min(100, t.dominio + 5); }
+            else { t.dominio = Math.max(0, t.dominio - 10); }
+            t.repasosCount = (t.repasosCount || 0) + 1;
+            t.ultimoEstudio = currentRefDate;
+            t.estado = t.dominio >= 80 ? 'dominado' : 'en progreso';
+            t.proximoRepaso = computeNextReviewDate(t, currentRefDate);
+            const labelRes = res === 'ok' ? 'Satisfactorio' : (res === 'partial' ? 'Parcial' : 'Insatisfactorio');
+            t.historial.push({ fecha: currentRefDate, texto: 'Repaso ' + labelRes + ' → ' + t.dominio + '%' });
+            saveState();
+            renderAll();
+            showToast('Repaso de ' + t.id + ' registrado (' + t.dominio + '%)');
+          });
+        });
+      }
+
+      // ---------- Render: Estadísticas ----------
+      function renderStats() {
+        const all = getStats('todas');
+        const b = getStats('B');
+        const td = getStats('TD');
+        document.getElementById('statsContainer').innerHTML =
+          '<div class="stats-kpis">' +
+            '<div class="kpi-card"><div class="kpi-val">' + all.schedPct + '%</div><div class="kpi-label">Cronograma completado</div></div>' +
+            '<div class="kpi-card"><div class="kpi-val">' + all.avgDomain + '%</div><div class="kpi-label">Dominio real autoevaluado</div></div>' +
+            '<div class="kpi-card"><div class="kpi-val" style="color:var(--green);">' + all.green + '</div><div class="kpi-label">Temas en VERDE</div></div>' +
+            '<div class="kpi-card"><div class="kpi-val" style="color:#9E6814;">' + all.yellow + '</div><div class="kpi-label">Temas en AMARILLO</div></div>' +
+            '<div class="kpi-card"><div class="kpi-val" style="color:var(--red);">' + all.red + '</div><div class="kpi-label">Temas en ROJO</div></div>' +
+            '<div class="kpi-card"><div class="kpi-val">' + all.totalReviewsDone + '</div><div class="kpi-label">Repasos realizados</div></div>' +
+          '</div>' +
+          '<div class="dashboard-grid">' +
+            '<div class="card"><h2>Bromatología</h2>' +
+              '<div class="progress-row"><span>Cronograma completado</span><span>' + b.schedPct + '%</span></div>' +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + b.schedPct + '%; background:var(--btn);"></div></div>' +
+              '<div class="progress-row"><span>Dominio real autoevaluado</span><span>' + b.avgDomain + '%</span></div>' +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + b.avgDomain + '%; background:' + getTraffic(b.avgDomain).color + ';"></div></div>' +
+            '</div>' +
+            '<div class="card"><h2>Técnica Dietética</h2>' +
+              '<div class="progress-row"><span>Cronograma completado</span><span>' + td.schedPct + '%</span></div>' +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + td.schedPct + '%; background:var(--btn);"></div></div>' +
+              '<div class="progress-row"><span>Dominio real autoevaluado</span><span>' + td.avgDomain + '%</span></div>' +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + td.avgDomain + '%; background:' + getTraffic(td.avgDomain).color + ';"></div></div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      // ---------- Ajustes y respaldo ----------
+      function syncSettingsInputs() {
+        document.getElementById('refDateInput').value = currentRefDate;
+        document.getElementById('examDateBInput').value = state.exams.B;
+        document.getElementById('examDateTDInput').value = state.exams.TD;
+      }
+
+      document.getElementById('applyRefDateBtn').addEventListener('click', () => {
+        const val = document.getElementById('refDateInput').value;
+        if (val) {
+          currentRefDate = val;
+          renderAll();
+          showToast('Fecha de referencia de prueba: ' + formatDisplayDate(val));
+        }
+      });
+
+      document.getElementById('resetRefDateBtn').addEventListener('click', () => {
+        currentRefDate = getRealTodayStr();
+        syncSettingsInputs();
+        renderAll();
+        showToast('Restablecida la fecha real de hoy.');
+      });
+
+      document.getElementById('saveExamDatesBtn').addEventListener('click', () => {
+        const bVal = document.getElementById('examDateBInput').value;
+        const tdVal = document.getElementById('examDateTDInput').value;
+        if (bVal) state.exams.B = bVal;
+        if (tdVal) state.exams.TD = tdVal;
+        recalcAllReviews(true);
+        saveState();
+        renderAll();
+        showToast('Fechas de examen guardadas y repasos futuros recalculados.');
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'respaldo_plan_estudio_' + getRealTodayStr() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Respaldo .json exportado.');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', function () {
+        const file = this.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            if (!parsed.topics || !parsed.schedule) throw new Error('Formato inválido');
+            state = parsed;
+            saveState();
+            syncSettingsInputs();
+            renderAll();
+            showToast('Respaldo importado correctamente.');
+          } catch (err) {
+            showToast('El archivo JSON no es válido.');
+          }
+        };
+        reader.readAsText(file);
+        this.value = '';
+      });
+
+      document.getElementById('resetAllBtn').addEventListener('click', () => {
+        openConfirm('Reiniciar todo el progreso', 'Se borrarán todos tus porcentajes, repasos, historial y observaciones. ¿Querés continuar?', () => {
+          state = createFreshState();
+          saveState();
+          syncSettingsInputs();
+          renderAll();
+          showToast('Progreso reiniciado.');
+        });
+      });
+
+      // ---------- Filtros ----------
+      document.getElementById('dashSubjectFilter').addEventListener('change', renderPanel);
+      document.getElementById('schedSubjectFilter').addEventListener('change', renderSchedule);
+      document.getElementById('schedStatusFilter').addEventListener('change', renderSchedule);
+      document.getElementById('topicSubjectFilter').addEventListener('change', renderAllTopics);
+      document.getElementById('topicTrafficFilter').addEventListener('change', renderAllTopics);
+      document.getElementById('topicSearchInput').addEventListener('input', renderAllTopics);
+      document.getElementById('reviewSubjectFilter').addEventListener('change', renderReviews);
+
+      document.querySelectorAll('[data-calview]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-calview]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCalView = btn.dataset.calview;
+          renderSchedule();
+        });
+      });
+
+      function renderAll() {
+        renderPanel();
+        renderSubjectSection('B', 'bromaSummary', 'bromaTopicsList', 'bromaExamLabel');
+        renderSubjectSection('TD', 'tdSummary', 'tdTopicsList', 'tdExamLabel');
+        renderSchedule();
+        renderAllTopics();
+        renderReviews();
+        renderStats();
+      }
+
+      // Inicialización
+      recalcAllReviews(true);
+      syncSettingsInputs();
+      renderAll();
+    })();
+  </script>
+  <script src="https://caritostudies.github.io/Cronogramastudio/mascota.js"></script>
+</body>
+</html>
